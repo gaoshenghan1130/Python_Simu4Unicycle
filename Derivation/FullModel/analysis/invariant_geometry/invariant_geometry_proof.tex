@@ -1,0 +1,440 @@
+\documentclass[UTF8,fontset=none,11pt,a4paper]{ctexart}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,xcolor,hyperref,fancyhdr}
+\setCJKmainfont{Songti SC}
+\setCJKsansfont{Heiti SC}
+\setmainfont{texgyrepagella}[Path=/usr/local/texlive/2024/texmf-dist/fonts/opentype/public/tex-gyre/,
+Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\definecolor{ink}{HTML}{173C53}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 局部方向约束与 invariant 的几何误差}
+\fancyhead[R]{\small 2026-11-27}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{16pt}
+\setlength{\parskip}{4pt}
+\newtheorem{proposition}{命题}
+\newtheorem{theorem}{定理}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\title{从局部方向约束到可验证的几何误差界}
+\author{推导与可复现验证笔记}
+\date{2026 年 11 月 27 日}
+\begin{document}
+\maketitle
+\begin{abstract}
+本文针对给定截图中的约化 yaw 方程，研究已知完整杆轨迹 $r(t)$ 时的近似 invariant。
+不预设存在对该约束所有允许方向都成立的三维严格 invariant。固定杆时的精确 invariant
+可将问题化为一个标量微分包含；该包含在一个明确验证的工作区域内，只需倾角的两个端点和至多一个一维根即可求极值。
+进一步把守恒量标签界转换成真实状态距离的上界，并区分动态漂移和线性平面的静态弯曲偏差。
+新增推广允许杆任意往返：相对于任意参考关系 $\theta=g(\rho)$ 构造修正量，严格沿该关系时守恒，偏离时由累计失配面积控制漂移。
+数值实验用于核对解析推导，不代替证明，也不代表完整车辆动力学的仿真。
+\end{abstract}
+
+\section{模型、尺度和要度量的对象}
+沿用原推导的 $\gamma=\dot\gamma=0$、$V=\dot\phi$ 恒定等假设。
+记 $m=m_r$、$K=J_{W1}V\ne0$，原式可写为
+\begin{equation}\label{eq:original}
+ a\dot\sigma_3+2mr\sigma_3\dot r+(K-H\sigma_3)\dot\theta=0,
+\end{equation}
+其中
+\begin{align*}
+ a&=c+mr^2-Rmr\tan\theta,\\
+ H&=Rmr(1+\sec^2\theta)+(\hat c+mr^2)\tan\theta.
+\end{align*}
+取有物理尺度依据的无量纲坐标
+\begin{equation}
+ \ell_c=\sqrt{c/m},\quad u=\frac cK\sigma_3,\quad
+ \rho=\frac r{\ell_c},\quad q=\frac R{\ell_c},\quad h=\frac{\hat c}{c}.
+\end{equation}
+本笔记采用 $\mathbf y=(u,\rho,\theta)$ 上的欧氏距离；该选择明确了不同物理量的权重，而不是宣称唯一的自然度量。
+令
+\begin{align}
+ A&=1+\rho^2-q\rho\tan\theta,\\
+ B&=q\rho(1+\sec^2\theta)+(h+\rho^2)\tan\theta,
+\end{align}
+则原方程成为
+\begin{equation}\label{eq:dimless}
+ A\dot u+2\rho u\dot\rho+(1-Bu)\dot\theta=0.
+\end{equation}
+线性平面 $\mathcal P_\lambda=\{u+\theta=\lambda\}$ 的带符号距离是
+\begin{equation}\label{eq:plane-distance}
+ d_\lambda=\frac{u+\theta-\lambda}{\sqrt2}.
+\end{equation}
+后文的 $J=J_i$ 通常是曲面，不能把其标签漂移直接视作到 $\mathcal P_\lambda$ 的距离。
+
+\section{验证后保留或舍弃的证明路线}
+\subsection{仅由端点杆位移控制误差：一般不成立}
+将 \eqref{eq:dimless} 视为 $\dd u=f_\rho\dd\rho+f_\theta\dd\theta$，其中
+\[
+ f_\rho=-\frac{2\rho u}{A},\qquad f_\theta=\frac{Bu-1}{A}.
+\]
+两种微小运动的交换误差，在 $\theta=0$ 为
+\begin{equation}\label{eq:curvature-zero}
+ \partial_\rho f_\theta+(\partial_u f_\theta)f_\rho
+ -\partial_\theta f_\rho-(\partial_u f_\rho)f_\theta
+ =\frac{2qu}{(1+\rho^2)^2}.
+\end{equation}
+因此先改变杆位置、再改变倾角、再依次复位，一般会导致 $u$ 发生净变化。
+例如验证脚本从 $(u,\rho,\theta)=(0.2,0.1,0)$ 出发，取矩形边长
+$\Delta\rho=0.005$、$\Delta\theta=0.002$，得到
+$\Delta u\simeq4.523\times10^{-6}$；面积首项为 $4.560\times10^{-6}$。
+杆和倾角回到起点，yaw 状态并未回到起点。
+这排除了不加其他条件、仅由杆初末位移得到普遍小误差的证明。
+若希望构造对该一条约束的所有允许轨迹都严格守恒、且 $F_u\ne0$ 的正则状态函数，
+任意小的这类回路也会构成局部障碍。
+这里闭合的是 $(\rho,\theta)$ 投影，不是完整状态；不能把单个数值例子解释为排除了完整车辆动力学的一切 invariant。
+
+\subsection{原式的夹角界：正确，但还需要运动长度}
+令 $\mathbf b=(A,2\rho u,1-Bu)$，则 $\mathbf b\cdot\dot{\mathbf y}=0$。
+目标平面的单位法向为 $\mathbf n=(1,0,1)/\sqrt2$。正交投影给出
+\begin{equation}
+ |\dot d_\lambda|\le\varepsilon\|\dot{\mathbf y}\|,\qquad
+ \varepsilon=
+ \frac{\sqrt{2b_2^2+(b_1-b_3)^2}}{\sqrt2\|\mathbf b\|}.
+\end{equation}
+这是给定速度范数和这一条方向约束时的紧局部界。
+但积分后依赖总路程 $\int\|\dot{\mathbf y}\|\dd t$，已知 $r(t)$ 并不能确定它。
+因此保留其几何解释，不把它单独当作最终误差估计。
+
+\section{吸收倾角导数后的精确标量方程}
+在 $A>0$、$|\theta|<\pi/2$ 的连通区域内定义
+\begin{align}
+ \mu(\rho,\theta)&=(1+\rho^2)
+ \exp\left[-\int_0^\theta\frac{B(\rho,z)}{A(\rho,z)}\dd z\right],\\
+ \nu(\rho,\theta)&=\int_0^\theta\frac{\mu(\rho,z)}{A(\rho,z)}\dd z,\\
+ J(u,\rho,\theta)&=\mu u+\nu.
+\end{align}
+这些积分中的 $\rho$ 固定，是状态函数，不是沿实际轨迹累积的历史量。
+它们满足 $\mu_\theta=-B\mu/A$、$\nu_\theta=\mu/A$。
+代入原方程，精确得到
+\begin{equation}\label{eq:label-law}
+ \boxed{\dot J=\dot\rho\,f(\rho,\theta,J),\qquad
+ f=\alpha J+\beta,}
+\end{equation}
+其中
+\begin{equation}
+ \alpha=\frac{\mu_\rho}{\mu}-\frac{2\rho}{A},\qquad
+ \beta=\nu_\rho-\alpha\nu.
+\end{equation}
+固定杆时 $J$ 严格守恒；变化的杆轨迹对应一个标量线性系数不确定方程。
+此处不需要给定 $\dot\theta$ 的上界，也不需要预设 $u$ 已有界。
+
+计算时还有闭式积分因子。令 $a_0=1+\rho^2$、$b=q\rho$、$D=a_0^2+b^2$，则
+\begin{equation}
+ w=\frac\mu A
+ =\left(\frac{a_0\cos\theta-b\sin\theta}{a_0}\right)^{1+a_0(h-1)/D}
+ \exp\left(\frac{b(h-1)}D\theta\right),\qquad
+ \nu=\int_0^\theta w(\rho,z)\dd z.
+\end{equation}
+因此主要只剩一维求积及其参数导数。
+
+\section{极值方向：两个端点加至多一个根}
+定义
+\begin{align}
+ C(\rho,\theta)&=2q-(h-1)
+ [2\rho\sin\theta\cos\theta-q\sin^2\theta],\\
+ \kappa&=\frac{C}{A^2\cos^2\theta},\\
+ T(\rho,\theta)&=\nu+
+ \mu\frac{q\sin\theta\cos\theta}{C}.
+\end{align}
+对 $\alpha,\beta$ 求偏导并整理得到
+\begin{equation}\label{eq:fderivative}
+ \boxed{\partial_\theta f=\kappa(T-J).}
+\end{equation}
+因此若 $C>0$ 且 $T_\theta>0$，$f$ 关于倾角只有一个可能的内部极小点，没有内部极大点。
+\begin{proposition}
+设 $\theta\in[-\Theta,\Theta]$，且该区间内 $A,C,T_\theta$ 为正。
+固定 $\rho,J$ 后，$f_{\max}$ 只需比较 $f(-\Theta)$ 和 $f(\Theta)$。
+$f_{\min}$ 只需比较两个端点，以及区间内若存在的唯一根 $T(\rho,\theta)=J$。
+\end{proposition}
+\begin{proof}
+由 \eqref{eq:fderivative}，导数的符号只能从负变正。
+当 $J$ 不在 $[T(-\Theta),T(\Theta)]$ 内时，$f$ 单调；在其中时，唯一交点为极小点。
+\end{proof}
+
+这里的条件已通过解析区间估计验证，而非仅靠采样。
+项目参数为
+\[
+ \begin{gathered}
+ c=0.10886429375,\qquad\hat c=-0.00132005753,\\
+ \ell_c\simeq0.21755988\ {\rm m},\qquad q\simeq1.16289823,
+ \qquad h\simeq-0.01212572.
+ \end{gathered}
+\]
+在 $|r|\le0.1\ {\rm m}$、$|\theta|\le10^\circ$ 内，可以保守取
+\[
+ \begin{gathered}
+ 0.9057499\le A\le1.3055223,\qquad |B|\le1.1250473,\\
+ 2.1287373\le C\le2.5228556,\qquad |C_\theta|\le1.3392017.
+ \end{gathered}
+\]
+令 $S=q\sin\theta\cos\theta/C$，则
+\[
+ \frac{T_\theta}{\mu}=\frac1A-\frac BA S+S_\theta,
+ \quad |S|\le0.0948615,\quad S_\theta\ge0.3734689.
+\]
+所以 $T_\theta/\mu\ge1.0216>0$。
+验证脚本保留了这些上下界的完整计算公式。
+
+\begin{theorem}[给定杆轨迹的标量夹逼]
+在上述工作区域内，给定绝对连续的 $\rho(t)$。
+令 $J_-(t_0)=J_+(t_0)=J_i$。当 $\dot\rho\ge0$ 时解
+\[
+ \dot J_-=\dot\rho f_{\min}(\rho,J_-),\qquad
+ \dot J_+=\dot\rho f_{\max}(\rho,J_+).
+\]
+当 $\dot\rho<0$ 时交换 $f_{\min}$ 与 $f_{\max}$。
+任意满足原方程且倾角保持在区间内的轨迹均满足
+\begin{equation}\label{eq:comparison}
+ \boxed{J_-(t)\le J(t)\le J_+(t).}
+\end{equation}
+\end{theorem}
+\begin{proof}
+实际右端逐点位于所定义的两个极值右端之间。
+在有界工作区域内，极值函数对 $J$ 局部 Lipschitz，因为它们是斜率有界的仿射函数族的极值。
+标量比较原理给出结论；$\dot\rho$ 的符号变化只改变极值顺序。
+\end{proof}
+当 $J_i=0$、杆单调增加时，还能得到 $J_-=0$。
+事实上 $\alpha(\rho,0)=\beta(\rho,0)=0$，且
+$\beta_\theta=\kappa\nu+q\mu\tan\theta/A^2$ 与 $\theta$ 同号，故 $\beta\ge0$。
+
+\section{把标签区间换成真实几何距离}
+\subsection{到修正曲面的距离：严格上界，不用路程}
+定义参考曲面
+\[
+ \mathcal S_{J_i}=\{(u,\rho,\theta):\mu u+\nu=J_i\}.
+\]
+对实际点 $\mathbf y$，曲面上有一个具有相同 $\rho,\theta$ 的点
+$u_*=(J_i-\nu)/\mu$。因此
+\begin{equation}\label{eq:distance-surface}
+ \boxed{\operatorname{dist}(\mathbf y,\mathcal S_{J_i})
+ \le|u-u_*|=\frac{|J-J_i|}{\mu}
+ \le\frac{\max\{|J_--J_i|,|J_+-J_i|\}}{\mu}.}
+\end{equation}
+这不是把标签当作距离，而是显式构造了曲面上的比较点。
+它不需要积分 $\dot\theta$，也不需要总状态运动长度。
+
+若只知道 $|\theta|\le\Theta$，令
+\[
+ A_*=1+\rho^2-|q\rho|\tan\Theta>0,\quad
+ L_w=\frac{|q\rho|+(|h|+\rho^2)\tan\Theta}{A_*}.
+\]
+由 $\partial_\theta\log w=-(q\rho+(h+\rho^2)\tan\theta)/A$ 得到
+\begin{equation}\label{eq:mu-lower}
+ \mu\ge\mu_*=A_*e^{-L_w\Theta}>0.
+\end{equation}
+于是 \eqref{eq:distance-surface} 的分母可以用已知的 $\mu_*$ 替换。
+
+\subsection{到原线性平面的距离：必须加弯曲偏差}
+一般的 $\mathcal P_\lambda$ 有精确距离包络
+\begin{align}
+ d_-(t)&=\min_{|\theta|\le\Theta}
+ \frac{(J_-(t)-\nu)/\mu+\theta-\lambda}{\sqrt2},\\
+ d_+(t)&=\max_{|\theta|\le\Theta}
+ \frac{(J_+(t)-\nu)/\mu+\theta-\lambda}{\sqrt2}.
+\end{align}
+这里 $\rho=\rho(t)$ 已知，因此只剩一维极值问题，且 $d_-\le d_\lambda\le d_+$。
+
+零初态的例子最直观，此时 $J_i=\lambda=0$。令
+$R_0=\nu-\mu\theta$，则有精确恒等式
+\begin{equation}\label{eq:split}
+ \boxed{d_0=\frac{J-R_0}{\sqrt2\mu}.}
+\end{equation}
+其中 $J$ 是动态漂移，$R_0$ 是参考曲面相对线性平面的静态弯曲偏差。
+令 $E=\max(|J_-|,|J_+|)$，利用 $w\le e^{L_w\Theta}$ 可得完全解析的上界
+\begin{align}
+ R_*={}&e^{L_w\Theta}\left[
+ \rho^2\Theta+|q\rho|\left(\frac{\Theta^2}2+\Theta\tan\Theta\right)
+ +\frac{(|h|+\rho^2)\sec^2\Theta}{3}\Theta^3\right],\\
+ \boxed{|d_0|\le\frac{E+R_*}{\sqrt2\mu_*}.}\label{eq:plane-bound}
+\end{align}
+证明只需对 $R_{0,\theta}=w(1-A+B\theta)$ 积分，并使用
+$\int_0^\Theta[\tan z+z(1+\sec^2z)]\dd z=\Theta^2/2+\Theta\tan\Theta$。
+
+这里确实不能省去 $R_0$：先在 $u=\theta=0$ 时把杆移至 $r=0.1\ {\rm m}$，
+再固定杆把倾角变成 $-10^\circ$，两段上 $J$ 都精确保持零。
+但最终到 $u+\theta=0$ 的距离约为 $0.03212$。
+到 $\mathcal S_0$ 的距离仍为零。
+
+\section{数值核对与量级}
+验证脚本读取项目参数，不改动原模型或控制器。
+表中初态为 $u=\rho=\theta=0$，杆从 $0$ 单调移动到给定位置；倾角只要求落在给定范围内，并未指定唯一波形。
+表中的 $J_+$ 是标量极值方程的数值解，不是某条任选轨迹的漂移。
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+倾角界 & 杆行程 & 原常系数界 & 极值方向界 $J_+$ & 收紧倍数\\
+\midrule
+$5^\circ$ & $2$ cm & $0.001494$ & $0.001223$ & $1.22$\\
+$5^\circ$ & $10$ cm & $0.007804$ & $0.005616$ & $1.39$\\
+$10^\circ$ & $2$ cm & $0.007846$ & $0.004940$ & $1.59$\\
+$10^\circ$ & $10$ cm & $0.043656$ & $0.023002$ & $1.90$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{comparison.png}
+\caption{左：原常系数界、方向极值界和一条满足约化约束的指定轨迹。
+右：最终杆位置截面中，到线性平面的带符号距离包络、$J=0$ 参考曲线的距离及最终状态点。
+右图不声称整个变杆轨迹均位于最终截面内。}
+\end{figure}
+
+独立检查包括：杆单调运动与往返运动各三种倾角振荡速度，共六条指定路径；
+轨迹均位于比较界内，最大数值越界为零。
+另在随机选择的 $25$ 个 $(\rho,J)$ 点上，用独立稠密扫描核对端点加单根极值公式。
+浮点求积、求根和 ODE 结果尚未做区间算术认证；解析定理、工作区域的充分不等式和几何转换是独立的证明。
+不能把这些指定路径测试称作完整车辆的可实现性验证。
+
+\section{推广：杆任意往返时的关系 invariant 与面积误差界}
+固定杆只是一个可积特例，并不是结论的适用范围必须止步之处。
+一个最简单的非固定杆例子是 $\theta(t)\equiv0$：此时原式精确变成
+\[
+ \frac{\dd}{\dd t}\big[(c+mr^2)\sigma_3\big]=0,
+\]
+杆可以任意快慢、任意往返，均不要求 $\dot r=0$。
+
+\subsection{任意参考关系下的精确变换}
+取杆区间内任意一条固定参考关系 $g(\rho)$，其值在所研究的倾角区域内。
+为简化记号取参考杆位置为 $0$，定义
+\begin{align}
+ \bar\alpha(\rho)&=\alpha(\rho,g(\rho)),\qquad
+ \bar\beta(\rho)=\beta(\rho,g(\rho)),\\
+ P(\rho)&=\exp\left[-\int_0^\rho\bar\alpha(s)\dd s\right]>0,\\
+ Q(\rho)&=\int_0^\rho P(s)\bar\beta(s)\dd s,\\
+ \mathcal H_g(u,\rho,\theta)&=P(\rho)J(u,\rho,\theta)-Q(\rho).
+\end{align}
+这里所有积分都是参考曲线上的一维状态积分，$P,Q$ 不随往返次数累积。
+直接对时间求导并使用 \eqref{eq:label-law} 得到对\emph{任意}允许轨迹均成立的精确恒等式
+\begin{equation}\label{eq:graph-drift}
+ \boxed{
+ \dot{\mathcal H}_g=P\dot\rho
+ \left[(\alpha-\bar\alpha)J+(\beta-\bar\beta)\right].}
+\end{equation}
+于是，只要实际轨迹满足 $\theta(t)=g(\rho(t))$，便有
+\begin{equation}\label{eq:graph-conservation}
+ \mathcal H_g(t)=\mathcal H_g(0).
+\end{equation}
+$\rho(t)$ 不需要单调、缓慢或固定，可以在区间内任意次往返。
+非恒定的 $g$ 允许杆和倾角同时变化。
+必须区分：$\theta=g(\rho)$ 是额外的运动关系，不能仅凭已知 $r(t)$ 就认定它成立。
+此结论也不声称 $\mathcal H_g$ 的整个三维等值面在所有允许运动下不变。
+
+若希望直接使用有量纲变量，令 $\theta=\vartheta(r)$，并以 $a_\vartheta=a(r,\vartheta(r))$、
+$H_\vartheta=H(r,\vartheta(r))$ 表示原方程的系数，则同一构造在关系曲面上等价于
+\begin{align}
+ E_\vartheta(r)&=\exp\left[\int_{r_*}^{r}
+ \frac{2ms-H_\vartheta(s)\vartheta'(s)}{a_\vartheta(s)}\dd s\right],\\
+ F_\vartheta(r,\sigma_3)&=E_\vartheta(r)\sigma_3+
+ K\int_{r_*}^{r}\frac{E_\vartheta(s)\vartheta'(s)}{a_\vartheta(s)}\dd s.
+\end{align}
+由 $\dot\theta=\vartheta'(r)\dot r$ 直接代入可证 $\dot F_\vartheta=0$。
+一般 $\vartheta$ 无须给出初等函数闭式；两次一维积分就是其具体表达式。
+
+\subsection{偏离参考关系时，不计完全重合的往返}
+定义累计失配面积
+\begin{equation}\label{eq:area-budget}
+ \mathcal A_g(t)=\int_0^t
+ |\theta(\tau)-g(\rho(\tau))|\,|\dot\rho(\tau)|\dd\tau.
+\end{equation}
+它与累计杆行程 $\int|\dot\rho|\dd t$ 不同。对于一次单调去程和回程，
+若 $g(\rho)$ 处处位于两条倾角曲线之间，则
+\begin{equation}
+ \mathcal A_g=\int_{\rho_a}^{\rho_b}
+ |\theta_{\rm out}(\rho)-\theta_{\rm back}(\rho)|\dd\rho.
+\end{equation}
+这正是两条曲线之间的无符号面积。去回完全重合时为零，杆走得再远也不会贡献此漂移预算。
+有向面积可能相互抵消，但一般的严格上界应采用这里的无符号面积。
+
+\begin{theorem}[累计失配面积控制漂移]
+设 $(\rho(t),\theta(t))$ 始终位于一个 $A>0$ 的紧工作区域，参考图像也位于此区域的倾角截面内。
+令 $\mathcal H_i=\mathcal H_g(0)$，取有限常数
+\begin{align}
+ C_1&\ge\sup|\partial_\theta\alpha|,\\
+ C_0&\ge\sup\left|
+ (\mathcal H_i+Q)\partial_\theta\alpha+P\partial_\theta\beta
+ \right|.
+\end{align}
+上确界只需覆盖实际倾角和参考倾角之间的线段，或采用整个工作矩形作保守替代。
+则 $C_1>0$ 时
+\begin{equation}\label{eq:area-error}
+ \boxed{|
+ \mathcal H_g(t)-\mathcal H_i|
+ \le\frac{C_0}{C_1}
+ \left[\exp\big(C_1\mathcal A_g(t)\big)-1\right].}
+\end{equation}
+若 $C_1=0$，右端按极限解释为 $C_0\mathcal A_g(t)$。
+\end{theorem}
+\begin{proof}
+写 $e=\mathcal H_g-\mathcal H_i$、$\Delta\alpha=\alpha-\bar\alpha$、
+$\Delta\beta=\beta-\bar\beta$，利用 $PJ=\mathcal H_i+e+Q$，\eqref{eq:graph-drift} 成为
+\[
+ \dot e=\dot\rho\left[\Delta\alpha\,e+
+ \Delta\alpha(\mathcal H_i+Q)+P\Delta\beta\right].
+\]
+对倾角使用微积分基本定理，得到上右导数界
+\[
+ D^+|e|\le |\dot\rho|\,|\theta-g(\rho)|
+ (C_1|e|+C_0).
+\]
+由 $e(0)=0$ 和 Gronwall 不等式即得结论。
+常数不需要预设 $u$ 或 $\dot\theta$ 的上界；它们只使用初始标签、参考函数和工作区域。
+\end{proof}
+
+若 $\mathcal A_g(\infty)$ 有限且足够小，即使杆的累计行程无限，此界仍可对所有时间保持小。
+若每圈都有非零失配面积，累计面积通常随圈数增长；此时不能从单圈失配小推出无限时间漂移小。
+取 $g=0$ 时 $P=1,Q=0$，恢复此前的 $J$ 以及 $\int|\theta|\,|\dot\rho|\dd t$ 加权预算。
+
+\subsection{几何转换及独立核对}
+令 $\mathcal S_g=\{\mathbf y:\mathcal H_g(\mathbf y)=\mathcal H_i\}$。
+由于 $\mathcal H_g=P\mu u+P\nu-Q$ 且 $P\mu>0$，沿用前文相同的无量纲欧氏距离，有
+\begin{equation}
+ \operatorname{dist}(\mathbf y(t),\mathcal S_g)
+ \le\frac{|\mathcal H_g(t)-\mathcal H_i|}{P(\rho(t))\mu(\rho(t),\theta(t))}.
+\end{equation}
+证明只需在同一 $(\rho,\theta)$ 截面选择位于等值面上的比较点。
+到原线性平面的距离仍需另外计入参考曲面的弯曲，不能仅凭本式宣称平面严格不变。
+
+新增验证脚本选用 $r=8\cos t\,{\rm cm}$、
+$g(\rho)$ 对应最大倾角 $7^\circ$。在两个初始标签下分别往返 $1,10,50$ 次，
+六组严格关系轨迹的最大数值标签变化均小于 $10^{-11}$。
+原始方程直接积分与关系曲线积分因子独立比对，另有二十组随机方向导数核对。
+九组偏离关系的轨迹采用 $\theta=g(\rho)+\epsilon\sin t$，
+$\epsilon=0.1^\circ,0.5^\circ,1^\circ$，均满足面积误差界。
+所用全矩形常数保守，尤其反复绕圈时明显高估实际漂移；不能把通过数值检查解释为界已经很紧。
+这些仍是约化约束的验证，不是完整车辆可实现性验证。
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{path_invariant.png}
+\caption{左：完全重合的往返关系与存在倾角失配的回路。
+右：全矩形解析常数得到的面积漂移界（虚线圆点）和直接积分得到的最大标签漂移（实线方点）。
+此图也显示最坏情况界的保守性；纵轴是无量纲标签误差，不是相对百分比。}
+\end{figure}
+
+\section{得到的结论与合理停止点}
+目前已得到可实际使用的一条证明链：给定 $r(t)$ 和倾角包络，解两个标量比较方程，
+再用 \eqref{eq:distance-surface} 得到到修正曲面的真实距离上界；
+若坚持度量到原线性平面，则用 \eqref{eq:split} 或 \eqref{eq:plane-bound} 加入弯曲偏差。
+这条链不需要假设已知 $\sigma_3$ 上界，不需要控制倾角总变化量，也不依赖任意的 invariant 标签缩放。
+
+仅凭这一条约束不能证明倾角包络始终成立；该包络需要来自控制器、完整模型或实验。
+只有在使用原约化假设的范围内，这些界才适用于车辆。
+对于任意参考关系 $\theta=g(\rho)$，新增结果进一步允许杆任意往返，并以累计失配面积控制修正量漂移。
+因此可以利用参考关系的实际结构，避免把完全重合的往返重复计入误差。
+没有把一个数值回路当作排除一切 invariant 的证明；被阻碍的是仅凭这一条约束，
+构造对其所有允许轨迹都严格守恒、且随 yaw 状态正则变化的普遍状态函数。
+固定关系下的严格守恒和完整动力学可能具有的其他守恒结构不受这一措辞排除。
+
+\appendix
+\section{小状态展开：几何弯曲从三阶开始}
+令 $u,\rho,\theta$ 同阶趋于零，则
+\begin{align}
+ J={}&u+\theta+\rho^2u-2q\rho\theta u-\frac h2\theta^2u
+       -\frac q2\rho\theta^2-\frac h6\theta^3+O(\|\mathbf y\|^5),\\
+ R_0={}&-\rho^2\theta+\frac{3q}{2}\rho\theta^2+\frac h3\theta^3
+       +O(\|\mathbf y\|^5),\\
+ \alpha={}&-\frac{2q}{(1+\rho^2)^2}\theta+O(\theta^2),\\
+ \beta={}&\frac{q(3+\rho^2)}{2(1+\rho^2)^2}\theta^2+O(\theta^3).
+\end{align}
+这些展开解释了为什么在小倾角、短杆行程时线性平面看起来近似不变，
+也解释了为什么增大杆位置后，曲面弯曲可能成为主要误差来源。
+
+\end{document}

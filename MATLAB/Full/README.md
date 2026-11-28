@@ -45,6 +45,10 @@ parameter_index=[];
 ```matlab
 run_study('list')
 report=run_study('equilibrium_balance');
+report=run_study('eigenline_manifold'); % 给定 v0 直线 + 前馈 + 完整模型
+study=run_study('eigenline_reduced_comparison'); % 两种 reduced-model 控制器，共同目标
+study=run_study('feedforward_comparison'); % 同一 balancing LQR：固定前馈 vs 当前状态前馈
+study=run_study('intersection_manifold'); % 连续控制：法向大增益 + 目标点小增益，无状态切换
 report=run_study('manifold_hardware',-1.5,false);
 ```
 

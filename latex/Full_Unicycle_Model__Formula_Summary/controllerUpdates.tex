@@ -1,0 +1,81 @@
+% Insert after reducedController.tex.
+\section{Implemented controllers}
+\label{sec:controller-updates}
+\begin{equation}
+ B_P=0,\qquad V=v/R,\qquad \Omega=\frac{\sigma_3}{\cos\theta},\qquad
+ \kappa=J_{W1}V/c,\qquad \eta=\sqrt{1+\kappa^2},\qquad
+ C_0=\sigma_3(0)+\kappa\theta(0).
+\end{equation}
+
+\subsection{Balancing controller: nonlinear feedforward}
+\begin{equation}
+\begin{aligned}
+\mathcal E(\theta,\Omega,r)
+={}&-G_T\sin\theta+gm_r r\cos\theta
+ -V\Omega(H\cos\theta+Rm_r r\sin\theta)\\
+ &+\Omega^2[(K_T+m_r r^2)\sin\theta\cos\theta+Rm_r r\cos(2\theta)]=0.
+\end{aligned}
+\label{eq:update-nonlinear-sheet}
+\end{equation}
+\begin{equation}
+\begin{aligned}
+a&=m_r\Omega^2\sin\theta\cos\theta,\\
+b&=gm_r\cos\theta-VRm_r\Omega\sin\theta+Rm_r\Omega^2\cos(2\theta),\\
+d&=-G_T\sin\theta-VH\Omega\cos\theta+K_T\Omega^2\sin\theta\cos\theta,\\
+\mathcal R(\theta,\Omega)&=\frac{-2d}{b+\sqrt{b^2-4ad}}.
+\end{aligned}
+\end{equation}
+\begin{equation}
+ \mathcal F(\theta,\Omega,r)=m_r\left[
+ R(V+\Omega\sin\theta)\Omega\cos\theta+g\sin\theta-r\Omega^2\cos^2\theta\right].
+\end{equation}
+\begin{equation}
+ \theta_e=0,\qquad \sigma_{3e}=C_0-\kappa\theta_e,\qquad
+ \Omega_e=\frac{\sigma_{3e}}{\cos\theta_e},\qquad
+ r_e=\mathcal R(\theta_e,\Omega_e).
+\end{equation}
+\begin{equation}
+ F_{\mathrm{ff}}=\begin{cases}
+ \mathcal F(\theta_e,\Omega_e,r_e),&\text{fixed-target},\\
+ \mathcal F(\theta,\Omega,r),&\text{current-state},
+ \end{cases}\qquad
+ r_{\mathrm{des}}=\begin{cases}
+ r_e,&\text{fixed-target},\\
+ \mathcal R(\theta,\Omega),&\text{current-state}.
+ \end{cases}
+\end{equation}
+\begin{equation}
+ \boxed{F=F_{\mathrm{ff}}-\ell_1\sigma_1-\ell_2\sigma_r
+ -\ell_3(r-r_{\mathrm{des}})-\eta\ell_4(\theta-\theta_e).}
+ \label{eq:update-balancing}
+\end{equation}
+\begin{equation}
+ M_2=-K_l\begin{bmatrix}\dot\phi-V\\\dot\gamma\\\gamma\end{bmatrix},\qquad
+ \dot\phi=\sigma_2-\sigma_3\tan\theta,\qquad
+ \dot\gamma=\sigma_g-\sigma_3\tan\theta.
+\end{equation}
+
+\subsection{Intersection-curve controller}
+\begin{equation}
+ \begin{cases}
+ \mathcal E(\theta,\Omega,r)=0,\\
+ \sigma_3+\kappa\theta=C_0,\qquad \sigma_3=\Omega\cos\theta.
+ \end{cases}
+\end{equation}
+\begin{equation}
+ \sigma_{3c}=C_0-\kappa\theta,\qquad
+ \Omega_c=\frac{C_0-\kappa\theta}{\cos\theta},\qquad
+ r_c(\theta)=\mathcal R(\theta,\Omega_c),\qquad
+ F_c(\theta)=\mathcal F(\theta,\Omega_c,r_c(\theta)).
+\end{equation}
+\begin{equation}
+ e_c=(\sigma_1,\sigma_r,r-r_c(\theta),\sigma_3+\kappa\theta-C_0,
+       \dot\phi-V,\dot\gamma,\gamma)^T.
+\end{equation}
+\begin{equation}
+ \chi=(\sigma_1,\sigma_2,\sigma_3,\sigma_r,\sigma_g,\theta,r,\gamma)^T,
+ \qquad \chi_*=(0,V,C_0,0,0,0,r_c(0),0)^T.
+\end{equation}
+\begin{equation}
+ \boxed{F=F_c(\theta)-20(C_s)_{1,:}e_c-(C_p)_{1,:}(\chi-\chi_*).}
+\end{equation}

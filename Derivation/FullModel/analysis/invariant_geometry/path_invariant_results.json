@@ -1,0 +1,520 @@
+{
+  "model": {
+    "c": 0.10886429375000001,
+    "chat": -0.0013200575299999844,
+    "q": 1.1628982298836286,
+    "h": -0.01212571619700591
+  },
+  "reference": {
+    "r_amplitude_m": 0.08,
+    "theta_amplitude_deg": 7,
+    "dimensionless_slope": 0.33224942065558827
+  },
+  "checks": {
+    "directional_difference_max_error": 8.370365511822797e-11,
+    "coefficient_theta_difference_max_error": 8.132516882142227e-11,
+    "direct_graph_formula_max_error": 1.176836406102666e-14
+  },
+  "cases": [
+    {
+      "mismatch_deg": 0.0,
+      "cycles": 1,
+      "initial_label": 0.0,
+      "total_rod_travel_m": 0.32,
+      "mismatch_area": 0.0,
+      "maximum_label_error": 5.042086106271659e-12,
+      "final_label_error": -4.2544093248331194e-15,
+      "rigorous_formula_evaluated_numerically": 0.0,
+      "constants": {
+        "alpha_theta_max": 3.0038843223298675,
+        "beta_theta_max": 1.084482673340375,
+        "P_max": 1.0698029986266067,
+        "P_min": 0.934751539567361,
+        "Q_abs_max": 0.026060516317769098,
+        "source_constant": 1.2384655922969001,
+        "graph_integral": 0.022462422267127687,
+        "mu_max": 1.3440311118497366,
+        "nu_abs_max": 0.2537072195114735,
+        "certificate": {
+          "r_max_m": 0.08,
+          "theta_max_deg": 10.0,
+          "rho_max": 0.3677148552991711,
+          "A_min": 0.9245999461973228,
+          "A_max": 1.2106142686103676,
+          "H_abs_max": 0.8945049776627748,
+          "curvature_numerator_min": 2.161051034996181,
+          "curvature_numerator_max": 2.490541884538333,
+          "curvature_theta_abs_max": 1.153114856257359,
+          "T_theta_over_mu_lower": 1.1245318688612924
+        }
+      }
+    },
+    {
+      "mismatch_deg": 0.0,
+      "cycles": 1,
+      "initial_label": 0.2,
+      "total_rod_travel_m": 0.32,
+      "mismatch_area": 0.0,
+      "maximum_label_error": 9.462625127909519e-12,
+      "final_label_error": -8.604228440844963e-15,
+      "rigorous_formula_evaluated_numerically": 0.0,
+      "constants": {
+        "alpha_theta_max": 3.0038843223298675,
+        "beta_theta_max": 1.084482673340375,
+        "P_max": 1.0698029986266067,
+        "P_min": 0.934751539567361,
+        "Q_abs_max": 0.026060516317769098,
+        "source_constant": 1.8392424567628736,
+        "graph_integral": 0.022462422267127687,
+        "mu_max": 1.3440311118497366,
+        "nu_abs_max": 0.2537072195114735,
+        "certificate": {
+          "r_max_m": 0.08,
+          "theta_max_deg": 10.0,
+          "rho_max": 0.3677148552991711,
+          "A_min": 0.9245999461973228,
+          "A_max": 1.2106142686103676,
+          "H_abs_max": 0.8945049776627748,
+          "curvature_numerator_min": 2.161051034996181,
+          "curvature_numerator_max": 2.490541884538333,
+          "curvature_theta_abs_max": 1.153114856257359,
+          "T_theta_over_mu_lower": 1.1245318688612924
+        }
+      }
+    },
+    {
+      "mismatch_deg": 0.0,
+      "cycles": 10,
+      "initial_label": 0.0,
+      "total_rod_travel_m": 3.2,
+      "mismatch_area": 0.0,
+      "maximum_label_error": 5.054949731367331e-12,
+      "final_label_error": -2.682316174729138e-15,
+      "rigorous_formula_evaluated_numerically": 0.0,
+      "constants": {
+        "alpha_theta_max": 3.0038843223298675,
+        "beta_theta_max": 1.084482673340375,
+        "P_max": 1.0698029986266067,
+        "P_min": 0.934751539567361,
+        "Q_abs_max": 0.026060516317769098,
+        "source_constant": 1.2384655922969001,
+        "graph_integral": 0.022462422267127687,
+        "mu_max": 1.3440311118497366,
+        "nu_abs_max": 0.2537072195114735,
+        "certificate": {
+          "r_max_m": 0.08,
+          "theta_max_deg": 10.0,
+          "rho_max": 0.3677148552991711,
+          "A_min": 0.9245999461973228,
+          "A_max": 1.2106142686103676,
+          "H_abs_max": 0.8945049776627748,
+          "curvature_numerator_min": 2.161051034996181,
+          "curvature_numerator_max": 2.490541884538333,
+          "curvature_theta_abs_max": 1.153114856257359,
+          "T_theta_over_mu_lower": 1.1245318688612924
+        }
+      }
+    },
+    {
+      "mismatch_deg": 0.0,
+      "cycles": 10,
+      "initial_label": 0.2,
+      "total_rod_travel_m": 3.2,
+      "mismatch_area": 0.0,
+      "maximum_label_error": 9.478029472376193e-12,
+      "final_label_error": -2.3869795029440866e-14,
+      "rigorous_formula_evaluated_numerically": 0.0,
+      "constants": {
+        "alpha_theta_max": 3.0038843223298675,
+        "beta_theta_max": 1.084482673340375,
+        "P_max": 1.0698029986266067,
+        "P_min": 0.934751539567361,
+        "Q_abs_max": 0.026060516317769098,
+        "source_constant": 1.8392424567628736,
+        "graph_integral": 0.022462422267127687,
+        "mu_max": 1.3440311118497366,
+        "nu_abs_max": 0.2537072195114735,
+        "certificate": {
+          "r_max_m": 0.08,
+          "theta_max_deg": 10.0,
+          "rho_max": 0.3677148552991711,
+          "A_min": 0.9245999461973228,
+          "A_max": 1.2106142686103676,
+          "H_abs_max": 0.8945049776627748,
+          "curvature_numerator_min": 2.161051034996181,
+          "curvature_numerator_max": 2.490541884538333,
+          "curvature_theta_abs_max": 1.153114856257359,
+          "T_theta_over_mu_lower": 1.1245318688612924
+        }
+      }
+    },
+    {
+      "mismatch_deg": 0.0,
+      "cycles": 50,
+      "initial_label": 0.0,
+      "total_rod_travel_m": 16.0,
+      "mismatch_area": 0.0,
+      "maximum_label_error": 5.054924577876929e-12,
+      "final_label_error": -2.289401307420391e-15,
+      "rigorous_formula_evaluated_numerically": 0.0,
+      "constants": {
+        "alpha_theta_max": 3.0038843223298675,
+        "beta_theta_max": 1.084482673340375,
+        "P_max": 1.0698029986266067,
+        "P_min": 0.934751539567361,
+        "Q_abs_max": 0.026060516317769098,
+        "source_constant": 1.2384655922969001,
+        "graph_integral": 0.022462422267127687,
+        "mu_max": 1.3440311118497366,
+        "nu_abs_max": 0.2537072195114735,
+        "certificate": {
+          "r_max_m": 0.08,
+          "theta_max_deg": 10.0,
+          "rho_max": 0.3677148552991711,
+          "A_min": 0.9245999461973228,
+          "A_max": 1.2106142686103676,
+          "H_abs_max": 0.8945049776627748,
+          "curvature_numerator_min": 2.161051034996181,
+          "curvature_numerator_max": 2.490541884538333,
+          "curvature_theta_abs_max": 1.153114856257359,
+          "T_theta_over_mu_lower": 1.1245318688612924
+        }
+      }
+    },
+    {
+      "mismatch_deg": 0.0,
+      "cycles": 50,
+      "initial_label": 0.2,
+      "total_rod_travel_m": 16.0,
+      "mismatch_area": 0.0,
+      "maximum_label_error": 8.763656467181136e-12,
+      "final_label_error": -8.842926391139372e-14,
+      "rigorous_formula_evaluated_numerically": 0.0,
+      "constants": {
+        "alpha_theta_max": 3.0038843223298675,
+        "beta_theta_max": 1.084482673340375,
+        "P_max": 1.0698029986266067,
+        "P_min": 0.934751539567361,
+        "Q_abs_max": 0.026060516317769098,
+        "source_constant": 1.8392424567628736,
+        "graph_integral": 0.022462422267127687,
+        "mu_max": 1.3440311118497366,
+        "nu_abs_max": 0.2537072195114735,
+        "certificate": {
+          "r_max_m": 0.08,
+          "theta_max_deg": 10.0,
+          "rho_max": 0.3677148552991711,
+          "A_min": 0.9245999461973228,
+          "A_max": 1.2106142686103676,
+          "H_abs_max": 0.8945049776627748,
+          "curvature_numerator_min": 2.161051034996181,
+          "curvature_numerator_max": 2.490541884538333,
+          "curvature_theta_abs_max": 1.153114856257359,
+          "T_theta_over_mu_lower": 1.1245318688612924
+        }
+      }
+    },
+    {
+      "mismatch_deg": 0.1,
+      "cycles": 1,
+      "initial_label": 0.0,
+      "total_rod_travel_m": 0.32,
+      "mismatch_area": 0.002016222307892575,
+      "maximum_label_error": 8.892016466251944e-05,
+      "final_label_error": -6.259916923365139e-09,
+      "rigorous_formula_evaluated_numerically": 0.0025045988484678856,
+      "constants": {
+        "alpha_theta_max": 3.0038843223298675,
+        "beta_theta_max": 1.084482673340375,
+        "P_max": 1.0698029986266067,
+        "P_min": 0.934751539567361,
+        "Q_abs_max": 0.026060516317769098,
+        "source_constant": 1.2384655922969001,
+        "graph_integral": 0.022462422267127687,
+        "mu_max": 1.3440311118497366,
+        "nu_abs_max": 0.2537072195114735,
+        "certificate": {
+          "r_max_m": 0.08,
+          "theta_max_deg": 10.0,
+          "rho_max": 0.3677148552991711,
+          "A_min": 0.9245999461973228,
+          "A_max": 1.2106142686103676,
+          "H_abs_max": 0.8945049776627748,
+          "curvature_numerator_min": 2.161051034996181,
+          "curvature_numerator_max": 2.490541884538333,
+          "curvature_theta_abs_max": 1.153114856257359,
+          "T_theta_over_mu_lower": 1.1245318688612924
+        }
+      }
+    },
+    {
+      "mismatch_deg": 0.1,
+      "cycles": 5,
+      "initial_label": 0.0,
+      "total_rod_travel_m": 1.6,
+      "mismatch_area": 0.010081111539462874,
+      "maximum_label_error": 8.894374223150487e-05,
+      "final_label_error": -3.1586753261158423e-08,
+      "rigorous_formula_evaluated_numerically": 0.012676072634091198,
+      "constants": {
+        "alpha_theta_max": 3.0038843223298675,
+        "beta_theta_max": 1.084482673340375,
+        "P_max": 1.0698029986266067,
+        "P_min": 0.934751539567361,
+        "Q_abs_max": 0.026060516317769098,
+        "source_constant": 1.2384655922969001,
+        "graph_integral": 0.022462422267127687,
+        "mu_max": 1.3440311118497366,
+        "nu_abs_max": 0.2537072195114735,
+        "certificate": {
+          "r_max_m": 0.08,
+          "theta_max_deg": 10.0,
+          "rho_max": 0.3677148552991711,
+          "A_min": 0.9245999461973228,
+          "A_max": 1.2106142686103676,
+          "H_abs_max": 0.8945049776627748,
+          "curvature_numerator_min": 2.161051034996181,
+          "curvature_numerator_max": 2.490541884538333,
+          "curvature_theta_abs_max": 1.153114856257359,
+          "T_theta_over_mu_lower": 1.1245318688612924
+        }
+      }
+    },
+    {
+      "mismatch_deg": 0.1,
+      "cycles": 20,
+      "initial_label": 0.0,
+      "total_rod_travel_m": 6.4,
+      "mismatch_area": 0.040324446157851496,
+      "maximum_label_error": 8.904426068414e-05,
+      "final_label_error": -1.3078209059637358e-07,
+      "rigorous_formula_evaluated_numerically": 0.05309099569432225,
+      "constants": {
+        "alpha_theta_max": 3.0038843223298675,
+        "beta_theta_max": 1.084482673340375,
+        "P_max": 1.0698029986266067,
+        "P_min": 0.934751539567361,
+        "Q_abs_max": 0.026060516317769098,
+        "source_constant": 1.2384655922969001,
+        "graph_integral": 0.022462422267127687,
+        "mu_max": 1.3440311118497366,
+        "nu_abs_max": 0.2537072195114735,
+        "certificate": {
+          "r_max_m": 0.08,
+          "theta_max_deg": 10.0,
+          "rho_max": 0.3677148552991711,
+          "A_min": 0.9245999461973228,
+          "A_max": 1.2106142686103676,
+          "H_abs_max": 0.8945049776627748,
+          "curvature_numerator_min": 2.161051034996181,
+          "curvature_numerator_max": 2.490541884538333,
+          "curvature_theta_abs_max": 1.153114856257359,
+          "T_theta_over_mu_lower": 1.1245318688612924
+        }
+      }
+    },
+    {
+      "mismatch_deg": 0.5,
+      "cycles": 1,
+      "initial_label": 0.0,
+      "total_rod_travel_m": 0.32,
+      "mismatch_area": 0.010081111539462876,
+      "maximum_label_error": 0.0004731143750071856,
+      "final_label_error": -7.896797851254973e-07,
+      "rigorous_formula_evaluated_numerically": 0.0126760726340912,
+      "constants": {
+        "alpha_theta_max": 3.0038843223298675,
+        "beta_theta_max": 1.084482673340375,
+        "P_max": 1.0698029986266067,
+        "P_min": 0.934751539567361,
+        "Q_abs_max": 0.026060516317769098,
+        "source_constant": 1.2384655922969001,
+        "graph_integral": 0.022462422267127687,
+        "mu_max": 1.3440311118497366,
+        "nu_abs_max": 0.2537072195114735,
+        "certificate": {
+          "r_max_m": 0.08,
+          "theta_max_deg": 10.0,
+          "rho_max": 0.3677148552991711,
+          "A_min": 0.9245999461973228,
+          "A_max": 1.2106142686103676,
+          "H_abs_max": 0.8945049776627748,
+          "curvature_numerator_min": 2.161051034996181,
+          "curvature_numerator_max": 2.490541884538333,
+          "curvature_theta_abs_max": 1.153114856257359,
+          "T_theta_over_mu_lower": 1.1245318688612924
+        }
+      }
+    },
+    {
+      "mismatch_deg": 0.5,
+      "cycles": 5,
+      "initial_label": 0.0,
+      "total_rod_travel_m": 1.6,
+      "mismatch_area": 0.050405557697314377,
+      "maximum_label_error": 0.000476341266251826,
+      "final_label_error": -4.134630214585634e-06,
+      "rigorous_formula_evaluated_numerically": 0.06739938662403928,
+      "constants": {
+        "alpha_theta_max": 3.0038843223298675,
+        "beta_theta_max": 1.084482673340375,
+        "P_max": 1.0698029986266067,
+        "P_min": 0.934751539567361,
+        "Q_abs_max": 0.026060516317769098,
+        "source_constant": 1.2384655922969001,
+        "graph_integral": 0.022462422267127687,
+        "mu_max": 1.3440311118497366,
+        "nu_abs_max": 0.2537072195114735,
+        "certificate": {
+          "r_max_m": 0.08,
+          "theta_max_deg": 10.0,
+          "rho_max": 0.3677148552991711,
+          "A_min": 0.9245999461973228,
+          "A_max": 1.2106142686103676,
+          "H_abs_max": 0.8945049776627748,
+          "curvature_numerator_min": 2.161051034996181,
+          "curvature_numerator_max": 2.490541884538333,
+          "curvature_theta_abs_max": 1.153114856257359,
+          "T_theta_over_mu_lower": 1.1245318688612924
+        }
+      }
+    },
+    {
+      "mismatch_deg": 0.5,
+      "cycles": 20,
+      "initial_label": 0.0,
+      "total_rod_travel_m": 6.4,
+      "mismatch_area": 0.2016222307892575,
+      "maximum_label_error": 0.000491412971177166,
+      "final_label_error": -1.9779999041527607e-05,
+      "rigorous_formula_evaluated_numerically": 0.34320615197939675,
+      "constants": {
+        "alpha_theta_max": 3.0038843223298675,
+        "beta_theta_max": 1.084482673340375,
+        "P_max": 1.0698029986266067,
+        "P_min": 0.934751539567361,
+        "Q_abs_max": 0.026060516317769098,
+        "source_constant": 1.2384655922969001,
+        "graph_integral": 0.022462422267127687,
+        "mu_max": 1.3440311118497366,
+        "nu_abs_max": 0.2537072195114735,
+        "certificate": {
+          "r_max_m": 0.08,
+          "theta_max_deg": 10.0,
+          "rho_max": 0.3677148552991711,
+          "A_min": 0.9245999461973228,
+          "A_max": 1.2106142686103676,
+          "H_abs_max": 0.8945049776627748,
+          "curvature_numerator_min": 2.161051034996181,
+          "curvature_numerator_max": 2.490541884538333,
+          "curvature_theta_abs_max": 1.153114856257359,
+          "T_theta_over_mu_lower": 1.1245318688612924
+        }
+      }
+    },
+    {
+      "mismatch_deg": 1.0,
+      "cycles": 1,
+      "initial_label": 0.0,
+      "total_rod_travel_m": 0.32,
+      "mismatch_area": 0.02016222307892575,
+      "maximum_label_error": 0.0010214642136251364,
+      "final_label_error": -6.390518342674987e-06,
+      "rigorous_formula_evaluated_numerically": 0.025741879629098182,
+      "constants": {
+        "alpha_theta_max": 3.0038843223298675,
+        "beta_theta_max": 1.084482673340375,
+        "P_max": 1.0698029986266067,
+        "P_min": 0.934751539567361,
+        "Q_abs_max": 0.026060516317769098,
+        "source_constant": 1.2384655922969001,
+        "graph_integral": 0.022462422267127687,
+        "mu_max": 1.3440311118497366,
+        "nu_abs_max": 0.2537072195114735,
+        "certificate": {
+          "r_max_m": 0.08,
+          "theta_max_deg": 10.0,
+          "rho_max": 0.3677148552991711,
+          "A_min": 0.9245999461973228,
+          "A_max": 1.2106142686103676,
+          "H_abs_max": 0.8945049776627748,
+          "curvature_numerator_min": 2.161051034996181,
+          "curvature_numerator_max": 2.490541884538333,
+          "curvature_theta_abs_max": 1.153114856257359,
+          "T_theta_over_mu_lower": 1.1245318688612924
+        }
+      }
+    },
+    {
+      "mismatch_deg": 1.0,
+      "cycles": 5,
+      "initial_label": 0.0,
+      "total_rod_travel_m": 1.6,
+      "mismatch_area": 0.10081111539462875,
+      "maximum_label_error": 0.0010494599554217582,
+      "final_label_error": -3.5074341732853776e-05,
+      "rigorous_formula_evaluated_numerically": 0.1458169858328331,
+      "constants": {
+        "alpha_theta_max": 3.0038843223298675,
+        "beta_theta_max": 1.084482673340375,
+        "P_max": 1.0698029986266067,
+        "P_min": 0.934751539567361,
+        "Q_abs_max": 0.026060516317769098,
+        "source_constant": 1.2384655922969001,
+        "graph_integral": 0.022462422267127687,
+        "mu_max": 1.3440311118497366,
+        "nu_abs_max": 0.2537072195114735,
+        "certificate": {
+          "r_max_m": 0.08,
+          "theta_max_deg": 10.0,
+          "rho_max": 0.3677148552991711,
+          "A_min": 0.9245999461973228,
+          "A_max": 1.2106142686103676,
+          "H_abs_max": 0.8945049776627748,
+          "curvature_numerator_min": 2.161051034996181,
+          "curvature_numerator_max": 2.490541884538333,
+          "curvature_theta_abs_max": 1.153114856257359,
+          "T_theta_over_mu_lower": 1.1245318688612924
+        }
+      }
+    },
+    {
+      "mismatch_deg": 1.0,
+      "cycles": 20,
+      "initial_label": 0.0,
+      "total_rod_travel_m": 6.4,
+      "mismatch_area": 0.403244461578515,
+      "maximum_label_error": 0.0012125483672028865,
+      "final_label_error": -0.00020392548742505148,
+      "rigorous_formula_evaluated_numerically": 0.9721117425181014,
+      "constants": {
+        "alpha_theta_max": 3.0038843223298675,
+        "beta_theta_max": 1.084482673340375,
+        "P_max": 1.0698029986266067,
+        "P_min": 0.934751539567361,
+        "Q_abs_max": 0.026060516317769098,
+        "source_constant": 1.2384655922969001,
+        "graph_integral": 0.022462422267127687,
+        "mu_max": 1.3440311118497366,
+        "nu_abs_max": 0.2537072195114735,
+        "certificate": {
+          "r_max_m": 0.08,
+          "theta_max_deg": 10.0,
+          "rho_max": 0.3677148552991711,
+          "A_min": 0.9245999461973228,
+          "A_max": 1.2106142686103676,
+          "H_abs_max": 0.8945049776627748,
+          "curvature_numerator_min": 2.161051034996181,
+          "curvature_numerator_max": 2.490541884538333,
+          "curvature_theta_abs_max": 1.153114856257359,
+          "T_theta_over_mu_lower": 1.1245318688612924
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Reduced constraint only; not a full plant feasibility test.",
+    "Floating point ODE and quadrature, not interval arithmetic.",
+    "Graph and mismatch tube are extra assumptions, not implied by a known r(t)."
+  ]
+}

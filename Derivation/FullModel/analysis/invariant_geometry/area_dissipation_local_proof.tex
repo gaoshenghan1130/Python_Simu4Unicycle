@@ -1,0 +1,214 @@
+\documentclass[UTF8,fontset=none,11pt,a4paper]{ctexart}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,xcolor,hyperref,fancyhdr}
+\setCJKmainfont{Songti SC}
+\setCJKsansfont{Heiti SC}
+\setmainfont{texgyrepagella}[Path=/usr/local/texlive/2024/texmf-dist/fonts/opentype/public/tex-gyre/,
+Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 面积预算为何小：闭环的局部耗散证明}
+\fancyhead[R]{\small 2026-11-27}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{16pt}\setlength{\parskip}{4pt}
+\newtheorem{theorem}{定理}
+\newcommand{\dd}{\,\mathrm d}
+\title{面积预算的局部耗散证明与适用边界}
+\author{针对当前 rolling\_balance 主入口的补充推导}
+\date{2026 年 11 月 27 日}
+\begin{document}\maketitle
+\begin{abstract}
+此前只证明了累计失配面积小能控制修正量漂移，本笔记进一步研究面积为什么小。
+针对仓库主入口实际选用的 rolling\_balance 闭环，构造一族非线性相对平衡状态，
+再在其横向方向构造参数依赖的 Lyapunov 函数。
+由此得到一个局部、对全部时间成立的结论：累计失配面积由初始横向误差的二次能量控制。
+该结论不需要预先假定倾角严格为杆位置的函数，也不显式依赖往返次数。
+目前未认证这个非线性邻域的数值半径；数值谱还表明不能把稳定性假设直接扩大到整个 $\pm10$ cm 区域。
+\end{abstract}
+
+\section{本次明确采用的模型和控制器}
+主入口 run\_simulation.m 当前选用 rolling\_balance，参数来自 simulation\_preset.m：
+$m_r=2.3$ kg、$B_R=6.5$、$B_P=0$、前进速度 $v=2.375$ m/s。
+四个侧向极点为 $-1.6,-1.8,-2,-2.2$，四个纵向极点为 $-0.8,-0.95,-1.05,-1.2$。
+这里使用现有的无饱和控制律，没有修改实际控制器或物理参数。
+其他控制器、速度和参数需要重新检查，不能自动沿用结论。
+
+记 $V=v/R$，将轮转角换成相位误差 $\tilde\phi=\phi-Vt$。
+该控制器不使用全局位置和 heading，相关动力学也不依赖这些量；
+因此研究五个伪速度及 $\theta,r,\gamma,\tilde\phi$ 组成的九维自主子系统。
+在直行点，它具有一个中性方向和八个稳定方向；
+不能直接假设九个状态都衰减到零。
+
+\section{由现有控制器确定参考曲线，不预先假设轨迹跟踪它}
+把力反馈写为
+\[
+ F=-k_\theta\theta-k_r r-k_1\sigma_1-k_s\sigma_r.
+\]
+记转矩反馈中 $\tilde\phi,\sigma_2-V,\sigma_g$ 的系数为
+$\ell_\phi,\ell_2,\ell_g$。相对平衡状态可写为
+\begin{align*}
+ \sigma_1&=\sigma_r=\gamma=0,\quad
+ \theta=g(r),\quad \sigma_3=\omega_e(r),\\
+ \sigma_2&=V+\omega_e\tan g,\qquad
+ \sigma_g=\omega_e\tan g,\\
+ \tilde\phi_e&=-\frac{\ell_2+\ell_g}{\ell_\phi}\,\omega_e\tan g.
+\end{align*}
+此时转矩为零，剩下完整模型残差中的第一、第四行两个方程确定 $g,\omega_e$。
+其余动态残差与 $\dot\theta,\dot r,\dot\gamma,\dot{\tilde\phi}$ 均为零；heading 可持续变化。
+这是一族稳态转弯状态，不是固定 heading 的平衡点。
+
+记
+\[
+ G=g_{\rm grav}[R(m_p+m_w)+hm_p],\qquad
+ L=J_{W1}+R^2(m_p+m_w)+Rhm_p.
+\]
+在 $r=\theta=\omega_e=0$，上述两个残差对 $(\theta,\omega_e)$ 的 Jacobian 为
+\begin{equation}
+ D=\begin{pmatrix}
+ Rk_\theta-G&-LV\\
+ k_\theta+m_rg_{\rm grav}&Rm_rV
+ \end{pmatrix}.
+\end{equation}
+本参数下 $\det D\simeq-81.8052\ne0$。
+验证脚本还用十进制参数对应的精确有理数检查了此行列式非零。
+由隐函数定理，原点附近确实存在光滑的参考曲线 $g(r),\omega_e(r)$，并非凭经验假设。
+其初始斜率为
+\[
+ g'(0)\simeq-0.8948885\ {\rm rad/m},\qquad
+ \omega'_e(0)\simeq7.1940760\ ({\rm rad/s})/{\rm m}.
+\]
+
+\section{构造可耗散的横向能量}
+取 $\ell_c=\sqrt{c/m_r}\simeq0.21755988$ m，$c=J_{Pz}+J_R+J_{W2}$，
+$\rho=r/\ell_c$，时间以 $T_0=1$ s 归一化为 $\tau=t/T_0$。
+下面角速度均乘 $T_0$，以避免混用物理单位。
+定义八维横向坐标
+\begin{equation}
+ z=\begin{pmatrix}
+ T_0\sigma_1\\ T_0\sigma_r/\ell_c\\ \theta-g(r)\\
+ T_0(\sigma_3-\omega_e(r))\\
+ T_0(\sigma_2-\sigma_{2e}(r))\\
+ T_0(\sigma_g-\sigma_{ge}(r))\\
+ \gamma\\ \tilde\phi-\tilde\phi_e(r)
+ \end{pmatrix}.
+\end{equation}
+这是真正的局部坐标变换，杆仍然可以移动。用 $'$ 表示对 $\tau$ 求导，有
+\begin{equation}
+ \rho'=c_v^Tz,\qquad z'=F(\rho,z),\qquad F(\rho,0)=0,
+\end{equation}
+其中 $c_v=(R/\ell_c,1,0,0,0,0,0,0)^T$，$e=\theta-g(r)=c_e^Tz$，$c_e$ 为第三个单位向量。
+例如倾角误差的导数为 $\theta'-g_\rho\rho'$；
+坐标变换中的这些导数全部保留，没有把 $r$ 或 $\theta$ 当成常数。
+
+令 $A(\rho)=D_zF(\rho,0)$。在原点，八个特征值恰为所配置的八个稳定极点。
+精确有理数核对了原侧向五维闭环的特征多项式为
+$\lambda\prod_{j=1}^4(\lambda-p_j)$，以及纵向四维闭环的指定极点多项式。
+因此稳定性并非仅来自某次浮点特征值排序。
+
+取
+\begin{equation}
+ Q=c_ec_e^T+c_vc_v^T+0.1I_8.
+\end{equation}
+对稳定参数区间内的每个 $\rho$，求唯一正定解
+\begin{equation}\label{eq:lyap}
+ A(\rho)^TP(\rho)+P(\rho)A(\rho)=-Q,
+ \qquad \mathcal V(\rho,z)=z^TP(\rho)z.
+\end{equation}
+这是具体可计算的储能函数；八阶矩阵由脚本和结果文件完整给出。
+原点数值解满足 $\lambda_{\min}(P)=0.0177214$、
+$\lambda_{\max}(P)=15322.27$，矩阵方程无穷范数残差约 $1.62\times10^{-10}$。
+条件数偏大，提示实际可证明邻域可能很小，不能只由极点全负推断大范围性质。
+
+\section{局部、全部时间有效的面积界}
+\begin{theorem}
+原点附近存在一个初始状态邻域，使得对该闭环产生的所有轨迹、所有 $T\ge0$，
+\begin{equation}\label{eq:main}
+ \boxed{\mathcal A_g(T)
+ =\int_0^T|\theta-g(r)|\,|\dot r|\dd t
+ \le\ell_c\,\mathcal V(\rho(0),z(0)).}
+\end{equation}
+因此在该邻域内，全部时间累计面积是初始横向偏差的二阶小量。
+无需额外假设 $\theta=g(r)$，也不需要限制往返次数。
+这里的杆运动由现有闭环产生，不是任意外加的持续运动指令。
+\end{theorem}
+
+\begin{proof}
+由 $A(0)$ 稳定及连续性，可取原点附近的紧参数区间 $I$，使所有 $A(\rho)$ 稳定。
+$P$ 及其导数在 $I$ 上有界。写
+\[
+ F(\rho,z)=A(\rho)z+R(\rho,z),\qquad
+ \|R(\rho,z)\|\le L_2\|z\|^2.
+\]
+对实际移动的杆求导，\emph{必须保留} $P$ 的变化项：
+\begin{align}
+ \mathcal V'&=-z^TQz+2z^TPR+
+ (c_v^Tz)\,z^TP_\rho z\\
+ &\le-z^TQz+C\|z\|^3.
+\end{align}
+可取 $C=2p_+L_2+\|c_v\|\sup_I\|P_\rho\|$，其中 $P\preceq p_+I$。
+因为 $q_0=\lambda_{\min}(Q)>0$，充分小的 $\|z\|$ 满足
+\begin{equation}
+ \mathcal V'\le-\tfrac12z^TQz
+ \le-\tfrac12 e^2-\tfrac12(\rho')^2
+ \le-|e\rho'|.
+\end{equation}
+积分得到 $\int|e\rho'|\dd\tau\le\mathcal V(0)-\mathcal V(T)\le\mathcal V(0)$，
+乘 $\ell_c$ 即为 \eqref{eq:main}。
+
+还需确保轨迹始终留在上述邻域，不能循环假设它成立。
+令 $p_-I\preceq P\preceq p_+I$，$\lambda=q_0/(2p_+)$，则在退出前
+\[
+ \mathcal V(\tau)\le\mathcal V(0)e^{-\lambda\tau},\qquad
+ |\rho(\tau)-\rho(0)|
+ \le\frac{2\|c_v\|}{\lambda}
+ \sqrt{\frac{\mathcal V(0)}{p_-}}.
+\]
+取 $\mathcal V(0)<p_-\delta^2$，$\delta<q_0/(2C)$，并使右侧杆位移界小于
+$\rho(0)$ 到 $I$ 边界的距离。此时不可能首次退出，证明对全部时间有效。
+这些条件在初始状态足够小时同时可满足。
+\end{proof}
+
+这是局部邻域\emph{存在性}的完整证明；尚未给 $L_2,p_\pm,\sup\|P_\rho\|$ 做区间认证，
+所以不能据此宣布某个具体角度、杆区间已被非线性定理认证。
+常数矩阵 $P(0)$ 的证书对参数变化很保守，因此本构造使用 $P(\rho)$。
+参数导数可由对 \eqref{eq:lyap} 求导后的另一个 Lyapunov 方程计算。
+
+\section{数值核对与失败范围}
+本机 MATLAB 因处理器与 Qt 兼容性问题无法启动。
+验证程序直接解析 MATLAB 模型文件中的标量表达式，使用相同参数和 Ackermann 公式，
+独立计算完整非线性方程；不是 MATLAB 执行结果。
+积分与下表为浮点验证，不是非线性吸引域的区间证明。
+
+以下初始状态只改变倾角，其余取名义直行值，积分 $40$ s。
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+初始倾角 & 最终杆位置 (cm) & 累计面积 (m$\cdot$rad) & 最小采样耗散比\\
+\midrule
+$0.001^\circ$ & $0.07958$ & $1.289\times10^{-8}$ & $0.99998$\\
+$0.005^\circ$ & $0.39385$ & $3.227\times10^{-7}$ & $0.99949$\\
+$0.010^\circ$ & $0.76519$ & $1.297\times10^{-6}$ & $0.99681$\\
+$0.020^\circ$ & $1.40171$ & $5.307\times10^{-6}$ & $0.97691$\\
+\bottomrule
+\end{tabular}
+\end{center}
+耗散比定义为 $-\mathcal V'/(z^TQz)$，定理使用的阈值为 $1/2$。
+四组采样均满足面积加剩余储能不超过初始储能。
+$0.05^\circ$ 和 $0.1^\circ$ 的附加测试在杆达到 $3$ cm 时停止；
+其部分采样不再满足所用的 $\mathcal V'\le-\tfrac12z^TQz$，不能算作通过局部耗散验证。
+停止在 $3$ cm 并不意味着轨迹必然发散。
+
+平衡曲线上的数值线性化显示，横向稳定性在
+$|r_e|\simeq3.2945$ cm 附近丢失；在 $|r_e|=5$ cm 处，最大实部约为 $+0.499$ s$^{-1}$。
+这表明整个 $\pm10$ cm 区域不满足本证明所需的稳定性前提。
+该阈值为数值谱结果，并未认证为全参数区间的严格边界。
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\linewidth]{area_dissipation.png}
+\caption{左：平衡曲线上的横向谱；红线为数值稳定性边界。
+右：四组小扰动的累计面积加剩余储能，除以初始储能。该图展示数值一致性，不认证未采样区域。}
+\end{figure}
+
+完整模型中的 $\gamma$ 和轮速在暂态一般不严格保持原截图的约化假设。
+本定理控制的是实际轨迹的面积；若要进一步把它代回截图中约化 invariant 的漂移式，
+需保证原约化假设成立，或把约化残差作为另一项积分误差计入。
+不能把这里完整模型的面积证书直接当作完整模型严格守恒量的证明。
+\end{document}

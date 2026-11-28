@@ -1,0 +1,476 @@
+{
+  "scope": "active rolling_balance preset, unsaturated full model, relative coordinates",
+  "speed_m_s": 2.375,
+  "parameters": {
+    "g": 9.81,
+    "R": 0.253,
+    "mw": 2.436,
+    "JW1": 0.09099921839,
+    "JW2": 0.04591427768,
+    "mr": 2.3,
+    "JR": 0.0517629,
+    "BR": 6.5,
+    "h": 0.025,
+    "mp": 2.799,
+    "JPx": 0.01290418213,
+    "JPy": 0.02090219895,
+    "JPz": 0.01118711607,
+    "BP": 0.0
+  },
+  "K": [
+    [
+      6.756349907404596,
+      0.0,
+      0.0,
+      0.8553118871127199,
+      0.0,
+      0.0,
+      -18.219004349027013,
+      0.0,
+      -35.410248668626636,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      -0.0722762146527644,
+      0.0,
+      0.0,
+      -0.09070609058682721,
+      0.0,
+      0.0,
+      -0.01767859595184858,
+      0.0,
+      -0.7948442818356606,
+      0.0,
+      0.0
+    ]
+  ],
+  "length_scale_m": 0.21755988056265058,
+  "eq_slope_per_m": [
+    -0.8948884990280624,
+    7.194076048789068
+  ],
+  "equilibrium_jacobian_determinant": -81.80524443525803,
+  "transverse_A": [
+    [
+      -4.402038309950993,
+      -0.8385143451535325,
+      37.87864926582286,
+      8.628408223616084,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -16.788681022235522,
+      -3.1979616900490098,
+      -8.681259414226952,
+      -10.916534766694141,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.2264067902540998,
+      0.1946918349654349,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -9.666950240911222,
+      -1.5651423259331747,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.23015471833977394,
+      0.28884239207891005,
+      1.572125418171999,
+      0.05629531501460219
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -3.3706619749471445,
+      -4.230154718339774,
+      -6.013795315014598,
+      -0.8244561704238536
+    ],
+    [
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      1.0,
+      -0.0,
+      -0.0
+    ],
+    [
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0,
+      1.0,
+      -0.0,
+      -0.0,
+      -0.0
+    ]
+  ],
+  "storage_P": [
+    [
+      9.05079422680669,
+      2.7165117372218144,
+      -7.7724927888353355,
+      -9.750196433127911,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      2.7165117372218144,
+      1.1683958604005364,
+      -33.85010333728671,
+      -7.7019564250362205,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -7.77249278883531,
+      -33.8501033372867,
+      15054.902750167497,
+      2005.3064298295913,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -9.750196433127906,
+      -7.701956425036218,
+      2005.306429829591,
+      277.23189172422894,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.8567371052093036,
+      0.1959306675701952,
+      0.6807643662476632,
+      0.4132339637641871
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1959306675701952,
+      0.06923449189559504,
+      0.18627952986141547,
+      0.08886237836897119
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.6807643662476632,
+      0.18627952986141555,
+      0.6996921044969577,
+      0.30259294795609937
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.41323396376418714,
+      0.08886237836897122,
+      0.30259294795609937,
+      0.31772325586413913
+    ]
+  ],
+  "dissipation_Q": [
+    [
+      1.4523322930664768,
+      1.1628982298836286,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.1628982298836286,
+      1.1,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.1,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1
+    ]
+  ],
+  "transverse_poles": [
+    -2.200000000007444,
+    -1.999999999979289,
+    -1.8000000000190937,
+    -1.5999999999941743,
+    -1.2000000000001778,
+    -1.0499999999992622,
+    -0.950000000000716,
+    -0.7999999999998427
+  ],
+  "P_eigenvalues": [
+    0.01772137644092185,
+    0.059925613467891825,
+    0.07434630176911021,
+    0.1587860988520517,
+    0.9076853230467493,
+    1.70695386870513,
+    19.103181479079257,
+    15322.268618875041
+  ],
+  "lyapunov_residual": 1.6121415313818943e-10,
+  "family": [
+    {
+      "r_m": -0.1,
+      "theta_deg": 5.414712773628428,
+      "sigma3": -0.7523649284326919,
+      "max_real_transverse_pole": 1.6005142853915992,
+      "common_P_minus_half_Q_min_eigenvalue": -1626.9098819248986
+    },
+    {
+      "r_m": -0.05,
+      "theta_deg": 2.5967366433562638,
+      "sigma3": -0.3635191743499765,
+      "max_real_transverse_pole": 0.49886337668808745,
+      "common_P_minus_half_Q_min_eigenvalue": -552.2959464965659
+    },
+    {
+      "r_m": -0.02,
+      "theta_deg": 1.027538024207639,
+      "sigma3": -0.14412089735723388,
+      "max_real_transverse_pole": -0.4764053012675724,
+      "common_P_minus_half_Q_min_eigenvalue": -163.68126292703224
+    },
+    {
+      "r_m": 0.0,
+      "theta_deg": -0.0,
+      "sigma3": 0.0,
+      "max_real_transverse_pole": -0.7999999999998427,
+      "common_P_minus_half_Q_min_eigenvalue": 0.049999999999026115
+    },
+    {
+      "r_m": 0.02,
+      "theta_deg": -1.0275380242076388,
+      "sigma3": 0.14412089735723388,
+      "max_real_transverse_pole": -0.47640530126757324,
+      "common_P_minus_half_Q_min_eigenvalue": -163.68126292703224
+    },
+    {
+      "r_m": 0.05,
+      "theta_deg": -2.596736643356263,
+      "sigma3": 0.36351917434997644,
+      "max_real_transverse_pole": 0.4988633766880843,
+      "common_P_minus_half_Q_min_eigenvalue": -552.2959464965656
+    },
+    {
+      "r_m": 0.1,
+      "theta_deg": -5.41471277362843,
+      "sigma3": 0.752364928432692,
+      "max_real_transverse_pole": 1.6005142853916012,
+      "common_P_minus_half_Q_min_eigenvalue": -1626.9098819248986
+    }
+  ],
+  "numerical_transverse_stability_boundary_r_m": 0.03294467211282454,
+  "cases": [
+    {
+      "theta0_deg": 0.001,
+      "reached_40s": true,
+      "final_time": 40.0,
+      "final_r_m": 0.0007957945951141579,
+      "maximum_abs_r_m": 0.0007958045305273655,
+      "initial_storage": 4.585985630895847e-06,
+      "accumulated_normalized_area": 5.9225853878210324e-08,
+      "accumulated_area_m_rad": 1.2885169695964434e-08,
+      "sampled_minimum_dissipation_ratio": 0.9999816289672755,
+      "sampled_maximum_area_plus_storage_minus_initial": 0.0,
+      "final_theta_relation_error_rad": -2.4936649967166602e-18,
+      "max_gamma_deg": 0.00013736103630214756,
+      "max_phi_rate_error": 8.810641988432621e-06
+    },
+    {
+      "theta0_deg": 0.005,
+      "reached_40s": true,
+      "final_time": 40.0,
+      "final_r_m": 0.003938516279022638,
+      "maximum_abs_r_m": 0.003946438929567616,
+      "initial_storage": 0.00011464964077239617,
+      "accumulated_normalized_area": 1.48309620399066e-06,
+      "accumulated_area_m_rad": 3.2266223300312847e-07,
+      "sampled_minimum_dissipation_ratio": 0.9994856236835655,
+      "sampled_maximum_area_plus_storage_minus_initial": 0.0,
+      "final_theta_relation_error_rad": -4.5102810375396984e-17,
+      "max_gamma_deg": 0.003427287136851424,
+      "max_phi_rate_error": 0.00022018901010589786
+    },
+    {
+      "theta0_deg": 0.01,
+      "reached_40s": true,
+      "final_time": 40.0,
+      "final_r_m": 0.007651855019025666,
+      "maximum_abs_r_m": 0.007758468534741152,
+      "initial_storage": 0.0004585985630895847,
+      "accumulated_normalized_area": 5.963424592889701e-06,
+      "accumulated_area_m_rad": 1.2974019421734566e-06,
+      "sampled_minimum_dissipation_ratio": 0.9968099741608876,
+      "sampled_maximum_area_plus_storage_minus_initial": 0.0,
+      "final_theta_relation_error_rad": -3.209238430557093e-17,
+      "max_gamma_deg": 0.013630796038195747,
+      "max_phi_rate_error": 0.000879849596678639
+    },
+    {
+      "theta0_deg": 0.02,
+      "reached_40s": true,
+      "final_time": 40.0,
+      "final_r_m": 0.014017080512994159,
+      "maximum_abs_r_m": 0.014980719535538995,
+      "initial_storage": 0.0018343942523583387,
+      "accumulated_normalized_area": 2.4395055167196775e-05,
+      "accumulated_area_m_rad": 5.307385288494602e-06,
+      "sampled_minimum_dissipation_ratio": 0.9769118988680231,
+      "sampled_maximum_area_plus_storage_minus_initial": 0.0,
+      "final_theta_relation_error_rad": 7.042977312465837e-16,
+      "max_gamma_deg": 0.05343567166957343,
+      "max_phi_rate_error": 0.0035130070957229975
+    },
+    {
+      "theta0_deg": 0.05,
+      "reached_40s": false,
+      "final_time": 2.894520530290216,
+      "final_r_m": 0.03,
+      "maximum_abs_r_m": 0.03,
+      "initial_storage": 0.011464964077239617,
+      "accumulated_normalized_area": 0.00014668281098714523,
+      "accumulated_area_m_rad": 3.1912294838957165e-05,
+      "sampled_minimum_dissipation_ratio": -6.040607767212334,
+      "sampled_maximum_area_plus_storage_minus_initial": 0.0,
+      "final_theta_relation_error_rad": -0.0006281430969989586,
+      "max_gamma_deg": 0.11685669233018128,
+      "max_phi_rate_error": 0.017870567638642143
+    },
+    {
+      "theta0_deg": 0.1,
+      "reached_40s": false,
+      "final_time": 1.8459520057248546,
+      "final_r_m": 0.03,
+      "maximum_abs_r_m": 0.03,
+      "initial_storage": 0.04585985630895847,
+      "accumulated_normalized_area": 0.00048045218734696186,
+      "accumulated_area_m_rad": 0.00010452712049526924,
+      "sampled_minimum_dissipation_ratio": -28.971361068533117,
+      "sampled_maximum_area_plus_storage_minus_initial": 0.04280321190930144,
+      "final_theta_relation_error_rad": 0.0015710675178811848,
+      "max_gamma_deg": 0.04667814509106792,
+      "max_phi_rate_error": 0.017144256786473022
+    }
+  ],
+  "local_nonlinear_theorem": "With the parameter-dependent storage P(rho), a sufficiently small rho,z neighborhood satisfies Vdot <= -0.5*z'Qz by smoothness. Numeric radius not certified.",
+  "exact_linear_checks": {
+    "exact_lateral_polynomial_identity": true,
+    "exact_longitudinal_polynomial_identity": true,
+    "exact_equilibrium_determinant_nonzero": true,
+    "exact_equilibrium_determinant_sign": -1,
+    "relative_numeric_gain_difference": 7.80596410891693e-16
+  },
+  "coordinate_chain_rule_max_error": 9.777573103106948e-10
+}

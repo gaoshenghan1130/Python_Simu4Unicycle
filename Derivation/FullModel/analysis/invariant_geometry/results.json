@@ -1,0 +1,140 @@
+{
+  "parameters": {
+    "c": 0.10886429375000001,
+    "chat": -0.0013200575299999844,
+    "m": 2.3,
+    "R": 0.253,
+    "length_scale": 0.21755988056265058,
+    "q": 1.1628982298836286,
+    "h": -0.01212571619700591
+  },
+  "domain_certificate": {
+    "r_max_m": 0.1,
+    "theta_max_deg": 10.0,
+    "rho_max": 0.45964356912396387,
+    "A_min": 0.9057499327466534,
+    "A_max": 1.3055222778903628,
+    "H_abs_max": 1.125047297548828,
+    "curvature_numerator_min": 2.128737395968082,
+    "curvature_numerator_max": 2.5228555235664323,
+    "curvature_theta_abs_max": 1.339201686895335,
+    "T_theta_over_mu_lower": 1.0216168416153684
+  },
+  "bound_comparison": [
+    {
+      "theta_deg": 5,
+      "rod_travel_m": 0.02,
+      "label_lower": 1.9829111176596884e-27,
+      "label_upper": 0.0012231703204294466,
+      "coarse_label_bound": 0.0014936837647347534,
+      "upper_reduction_factor": 1.2211576260371748,
+      "plane_signed_lower": -0.0013578049110770608,
+      "plane_signed_upper": 0.0009410035499667505,
+      "mu_analytic_lower_bound": 0.9896567058221449,
+      "nonlinear_surface_distance_upper": 0.0012359541578746878,
+      "plane_distance_analytic_upper": 0.0022915652203544805,
+      "plane_bending_analytic_bound": 0.0019840721321843827
+    },
+    {
+      "theta_deg": 5,
+      "rod_travel_m": 0.1,
+      "label_lower": 1.5953901890367035e-26,
+      "label_upper": 0.005615616954295105,
+      "coarse_label_bound": 0.007804030730083276,
+      "upper_reduction_factor": 1.3897013976557575,
+      "plane_signed_lower": -0.0135466174174631,
+      "plane_signed_upper": 0.011181342298498159,
+      "mu_analytic_lower_bound": 1.1171467616162338,
+      "nonlinear_surface_distance_upper": 0.0050267495258820806,
+      "plane_distance_analytic_upper": 0.019787373825074926,
+      "plane_bending_analytic_bound": 0.02564614036116823
+    },
+    {
+      "theta_deg": 10,
+      "rod_travel_m": 0.02,
+      "label_lower": 4.86377972776153e-28,
+      "label_upper": 0.004940273154997362,
+      "coarse_label_bound": 0.00784575552852878,
+      "upper_reduction_factor": 1.588121806704627,
+      "plane_signed_lower": -0.004375196855505354,
+      "plane_signed_upper": 0.003563169532718559,
+      "mu_analytic_lower_bound": 0.9704962303322738,
+      "nonlinear_surface_distance_upper": 0.005090460942136721,
+      "plane_distance_analytic_upper": 0.008377195377887352,
+      "plane_bending_analytic_bound": 0.006557334775383626
+    },
+    {
+      "theta_deg": 10,
+      "rod_travel_m": 0.1,
+      "label_lower": 7.70851528679415e-27,
+      "label_upper": 0.023002073497361962,
+      "coarse_label_bound": 0.04365602503643218,
+      "upper_reduction_factor": 1.8979169439415517,
+      "plane_signed_lower": -0.032117160793830646,
+      "plane_signed_upper": 0.024226996992180665,
+      "mu_analytic_lower_bound": 1.0212157798257828,
+      "nonlinear_surface_distance_upper": 0.022524204924923963,
+      "plane_distance_analytic_upper": 0.06278823837295851,
+      "plane_bending_analytic_bound": 0.06767778069146653
+    }
+  ],
+  "validation": [
+    {
+      "case": "monotone",
+      "theta_frequency": 2.0,
+      "maximum_envelope_violation": 0.0,
+      "final_label": 0.0033791313547623103
+    },
+    {
+      "case": "monotone",
+      "theta_frequency": 15.0,
+      "maximum_envelope_violation": 0.0,
+      "final_label": 0.0025465199847334447
+    },
+    {
+      "case": "monotone",
+      "theta_frequency": 50.0,
+      "maximum_envelope_violation": 0.0,
+      "final_label": 0.0024560268943266306
+    },
+    {
+      "case": "rod_cycle",
+      "theta_frequency": 2.0,
+      "maximum_envelope_violation": 0.0,
+      "final_label": -0.0041503651137309305
+    },
+    {
+      "case": "rod_cycle",
+      "theta_frequency": 15.0,
+      "maximum_envelope_violation": 0.0,
+      "final_label": 0.0006857462091551941
+    },
+    {
+      "case": "rod_cycle",
+      "theta_frequency": 50.0,
+      "maximum_envelope_violation": 0.0,
+      "final_label": 7.692140886529641e-05
+    }
+  ],
+  "extremum_scan_max_violation": 0.0,
+  "loop_counterexample": {
+    "rho_start": 0.1,
+    "rho_end": 0.1,
+    "theta_start": 0,
+    "theta_end": 0,
+    "u_start": 0.2,
+    "u_end": 0.200004522935318,
+    "net_change": 4.522935317996524e-06,
+    "leading_area_prediction": 4.559938162468891e-06
+  },
+  "zero_drift_plane_bias": {
+    "r_final_m": 0.1,
+    "theta_final_deg": -10.0,
+    "label_initial": 0.0,
+    "label_final": -2.7755575615628914e-17,
+    "u_final": 0.1291124008198802,
+    "distance_to_linear_plane": 0.032117160793830646,
+    "distance_to_corrected_surface": 0.0
+  },
+  "numerical_status": "Theorems are analytic; numerical ODE and quadrature evaluations are not interval certified."
+}

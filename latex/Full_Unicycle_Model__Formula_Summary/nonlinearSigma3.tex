@@ -1,0 +1,41 @@
+% Insertable derivation; no document preamble required.
+\section{Nonlinear yaw pseudovelocity equation}
+\label{sec:nonlinear-sigma3}
+\begin{equation}
+ M(q)\dot\sigma+n(q,\sigma)+D\sigma=Q_u u,
+ \qquad D_{3,:}=0,\quad (Q_u)_{3,:}=0.
+\end{equation}
+The third row is
+\begin{equation}
+ M_{13}\dot\sigma_1-Rm_r r\dot\sigma_2+M_{33}\dot\sigma_3+n_3=0.
+\end{equation}
+For $\gamma=\dot\gamma=0$ and $\dot\phi=V=v/R=\mathrm{const}$,
+\begin{equation}
+\begin{aligned}
+ c&=J_{Pz}+J_R+J_{W2},&M_{13}&=0,&M_{33}&=c+m_r r^2,\\
+ \sigma_2&=V+\sigma_3\tan\theta,&\sigma_g&=\sigma_3\tan\theta,&\dot\theta&=\sigma_1,\\
+ \dot\sigma_2&=\dot\sigma_3\tan\theta+\sigma_3\sec^2\theta\,\sigma_1,
+ &\dot r&=R\sigma_1+\sigma_r.
+\end{aligned}
+\end{equation}
+\begin{equation}
+\begin{aligned}
+ n_3={}&J_{W1}\sigma_1\sigma_2+2m_r r\sigma_3\sigma_r\\
+ &+\sigma_1\sigma_3\bigl[Rm_r r-(c+m_r r^2)\tan\theta\bigr]
+ +(J_{Py}+J_{Pz}-J_{Px})\sigma_1\sigma_g.
+\end{aligned}
+\end{equation}
+Substitution gives
+\begin{equation}
+ \bigl(c+m_r r^2-Rm_r r\tan\theta\bigr)\dot\sigma_3
+ =Rm_r r\sigma_3\sec^2\theta\,\sigma_1-n_3.
+\end{equation}
+With $A_r=J_{Px}+J_R+J_{W2}-J_{Py}-J_{W1}+m_r r^2$,
+\begin{equation}
+ \boxed{\displaystyle
+ \dot\sigma_3=
+ \frac{-J_{W1}V\sigma_1-2m_r r\sigma_3\sigma_r
+ +\sigma_1\sigma_3\bigl[Rm_r r\tan^2\theta+A_r\tan\theta\bigr]}
+ {c+m_r r^2-Rm_r r\tan\theta}.}
+ \label{eq:nonlinear-sigma3-reduced}
+\end{equation}

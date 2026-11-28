@@ -1,0 +1,11 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {pathToFileURL} from 'node:url';
+const root='/Users/gaoshenghan/Desktop/Matlab_Simu4Unicycle';
+const skill='/Users/gaoshenghan/.codex/plugins/cache/openai-primary-runtime/presentations/26.1026.10807/skills/presentations';
+const build=path.join(root,'tmp/me490_20min');
+const draft=path.join(build,'timed_draft.pptx');
+const source=path.join(root,'tmp/me490_build/ME490_original.pptx');
+const {finalizePresentation}=await import(pathToFileURL(path.join(skill,'container_tools/artifact_tool_utils.mjs')).href);
+const result=await finalizePresentation({workspaceDir:root,candidatePath:draft,finalPath:path.join(root,'output/presentations/ME490_20min_Timed.pptx'),pythonExecutable:'/Users/gaoshenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3',integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry','--validate-heading-fit','--require-native-table-slide','14'],explicitTotalSlideCount:18,requiredNativeTableOwnerSlides:[14],requiredNativeChartOwnerSlides:[],fontPolicy:{basis:'reference',families:['Gill Sans MT'],referencePath:source,referenceSha256:crypto.createHash('sha256').update(await fs.readFile(source)).digest('hex')},verifyArtifactToolImport:true,receiptPath:path.join(build,'timed_validation.json')});console.log(result);
