@@ -1,0 +1,6 @@
+Prototype photograph: SUREposter_Unicycle_30x40 (1).pptx, ppt/media/image15.jpg.
+Moving mass close-up: user-provided photograph.
+controller-trial.gif: Experiment-2026 7 24/cpController7-26.MOV, 0.0-6.8 s.
+august-trial.gif: Experiment-2026 8 9/IMG_4038.MOV, 137.5-145.0 s.
+GIF conversion: 12 fps, 640 px width, original speed, no audio, looping.
+These clips illustrate earlier hardware launch attempts. They do not establish validation of the full-model manifold controller.

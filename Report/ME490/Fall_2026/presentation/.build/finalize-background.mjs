@@ -1,0 +1,10 @@
+import fs from 'node:fs/promises';
+import crypto from 'node:crypto';
+import {pathToFileURL} from 'node:url';
+const root='/Users/gaoshenghan/Desktop/Matlab_Simu4Unicycle/Report/ME490/Fall_2026/presentation';
+const backup=root+'/ME490_before_background.pptx';
+const candidate=root+'/.build/background-candidate.pptx';
+const skill='/Users/gaoshenghan/.codex/plugins/cache/openai-primary-runtime/presentations/26.1026.10807/skills/presentations';
+const {finalizePresentation}=await import(pathToFileURL(skill+'/container_tools/artifact_tool_utils.mjs').href);
+const result=await finalizePresentation({workspaceDir:root,candidatePath:candidate,finalPath:root+'/output/ME490_With_Background.pptx',pythonExecutable:'/Users/gaoshenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3',integrityValidatorPath:skill+'/container_tools/inspect_presentation_package_integrity.py',layoutValidatorPath:skill+'/container_tools/inspect_presentation_layout_geometry.py',layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-heading-fit','--require-native-table-slide','15'],explicitTotalSlideCount:19,requiredNativeTableOwnerSlides:[15],requiredNativeChartOwnerSlides:[13],fontPolicy:{basis:'reference',families:['Gill Sans MT'],referencePath:backup,referenceSha256:crypto.createHash('sha256').update(await fs.readFile(backup)).digest('hex')},verifyArtifactToolImport:true,receiptPath:root+'/.build/background-validation.json'});
+console.log(JSON.stringify({finalPath:result.finalPath,sha:result.finalSha256}));

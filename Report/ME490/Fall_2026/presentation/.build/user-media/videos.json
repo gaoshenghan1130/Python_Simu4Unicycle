@@ -1,0 +1,218 @@
+[
+  {
+    "id": 0,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-2026 7 20/Ktheta=0(1).MOV",
+    "duration": 6.733333,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-00.jpg"
+  },
+  {
+    "id": 1,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-2026 7 20/Ktheta=0(2).MOV",
+    "duration": 7.566667,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-01.jpg"
+  },
+  {
+    "id": 2,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-2026 7 20/cpcthetad=-0.5.MOV",
+    "duration": 5.765,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-02.jpg"
+  },
+  {
+    "id": 3,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-2026 7 20/cpcthetad=-1.3.MOV",
+    "duration": 5.5,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-03.jpg"
+  },
+  {
+    "id": 4,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-2026 7 20/cpcthetad=-1.5.MOV",
+    "duration": 6.1,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-04.jpg"
+  },
+  {
+    "id": 5,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-2026 7 20/cpcthetad=-1.MOV",
+    "duration": 5.1,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-05.jpg"
+  },
+  {
+    "id": 6,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-2026 7 20/cthetad=-1.5.MOV",
+    "duration": 7.366667,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-06.jpg"
+  },
+  {
+    "id": 7,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-2026 7 20/cthetad=-1.MOV",
+    "duration": 6.933333,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-07.jpg"
+  },
+  {
+    "id": 8,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-2026 7 20/cthetad=0.MOV",
+    "duration": 7.265,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-08.jpg"
+  },
+  {
+    "id": 9,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-2026 7 20/cthetad=1.MOV",
+    "duration": 7.9,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-09.jpg"
+  },
+  {
+    "id": 10,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-2026 7 20/thetad=-2.MOV",
+    "duration": 8.433333,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-10.jpg"
+  },
+  {
+    "id": 11,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-2026 7 20/thetad=0.5.MOV",
+    "duration": 6.933333,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-11.jpg"
+  },
+  {
+    "id": 12,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-2026 7 20/thetad=1.MOV",
+    "duration": 8.333333,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-12.jpg"
+  },
+  {
+    "id": 13,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-2026 7 20/thetad=2.MOV",
+    "duration": 5.631667,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-13.jpg"
+  },
+  {
+    "id": 14,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-2026 7 21/r=5.5(1).mov",
+    "duration": 3.285,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-14.jpg"
+  },
+  {
+    "id": 15,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-2026 7 21/r=5.5(2).mov",
+    "duration": 7.943333,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-15.jpg"
+  },
+  {
+    "id": 16,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-2026 7 21/r=5.5_side(1).mp4",
+    "duration": 12.887156,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-16.jpg"
+  },
+  {
+    "id": 17,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-2026 7 21/r=5.5_side(2).mp4",
+    "duration": 10.571311,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-17.jpg"
+  },
+  {
+    "id": 18,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-2026 7 24/cpController7-26.MOV",
+    "duration": 6.9,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-18.jpg"
+  },
+  {
+    "id": 19,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-2026 7 24/pdcontroller7-26.MOV",
+    "duration": 7.966667,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-19.jpg"
+  },
+  {
+    "id": 20,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-2026 8 9/IMG_4038.MOV",
+    "duration": 230.988333,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-20.jpg"
+  },
+  {
+    "id": 21,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-20267 30/A(2).MOV",
+    "duration": 38.016667,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-21.jpg"
+  },
+  {
+    "id": 22,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-20267 30/A.MOV",
+    "duration": 86.173333,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-22.jpg"
+  },
+  {
+    "id": 23,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-20267 30/C(2).mov",
+    "duration": 25.04,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-23.jpg"
+  },
+  {
+    "id": 24,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-20267 30/C.MOV",
+    "duration": 39.436667,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-24.jpg"
+  },
+  {
+    "id": 25,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-20267 30/current(2).MOV",
+    "duration": 36.368333,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-25.jpg"
+  },
+  {
+    "id": 26,
+    "path": "/Users/gaoshenghan/Library/CloudStorage/GoogleDrive-shenghan@umich.edu/\u6211\u7684\u4e91\u7aef\u786c\u76d8/Unicycle_Umich/Experiment-20267 30/current.MOV",
+    "duration": 22.001667,
+    "w": 1920,
+    "h": 1080,
+    "thumb": "Report/ME490/Fall_2026/presentation/.build/user-media/video-26.jpg"
+  }
+]

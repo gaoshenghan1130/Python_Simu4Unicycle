@@ -1,0 +1,450 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array,float,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\renewcommand{\topfraction}{.95}
+\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.05}
+\renewcommand{\floatpagefraction}{.85}
+\graphicspath{{figures/}}
+\title{Full Model Dynamics and Manifold Control of a Moving Mass Robotic Unicycle}
+\author{Shenghan Gao\\Department of Mechanical Engineering\\University of Michigan\\ME490}
+\date{August--November 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This project investigates lateral balancing of an autonomous unicycle using a translating mass and a driven wheel. Work during the semester progressed from reduced lateral dynamics and actuator constraints to a full nonlinear model that includes lean, yaw, wheel rotation, longitudinal body motion, and mass translation. The main contribution is a geometric framework for selecting and stabilizing steady rolling and turning states. A linear invariant plane, an equilibrium plane, and a zero-force plane were identified near upright straight rolling. Their intersections explain residual lean and turning, and provide references for manifold control. A controllability decomposition was used to design feedback on the locally controllable subspace. Subsequent controllers introduced nonlinear equilibrium feedforward, state-dependent rod references, and simultaneous curve and point feedback. Archived simulations show recovery toward near-upright rolling under selected conditions, together with substantial transient lean and finite rod-travel demands. In one current-state force-feedforward study, gain tuning reduced peak lean from $5.458^\circ$ to $5.137^\circ$ for a $1.5^\circ$ initial lean. The analysis also establishes why the linear invariant plane is only approximate in the nonlinear system. These results provide a framework for further controller development; they do not establish general straight-line recovery or experimental validation of the full-model manifold controller.
+\end{abstract}
+\textbf{Keywords:} robotic unicycle; moving mass; nonlinear dynamics; equilibrium manifold; controllability; lateral balance
+
+\section{Introduction}
+An autonomous unicycle must maintain lateral and longitudinal balance while its contact with the ground imposes nonholonomic rolling constraints. A lateral lean disturbance changes more than the roll motion: as the wheel rotates, gyroscopic coupling also affects yaw. A controller that appears satisfactory in a stationary lateral approximation can therefore produce a substantially different response when applied to the moving robot.
+
+The platform considered here uses wheel torque for forward motion and longitudinal body regulation, and a laterally translating mass for lateral balance. Moving the mass produces both an immediate inertial response and a gravitational moment after the mass has moved away from the center. The available force and travel are finite. Successful balancing consequently requires coordinated control of lean, rod motion, and the rolling dynamics, rather than lean-angle regulation alone.
+
+Earlier work on dynamic unicycle models provides the nonholonomic modeling and control foundation for this study \cite{vizi2025}. During the present semester, the project first examined reduced lateral dynamics, equilibrium geometry, eigenstructure, and safety constraints. The investigation then moved to the full nonlinear model and to a central question: which steady motion is compatible with the initial state and the available control directions?
+
+The main outcome is a manifold-based interpretation of balancing. The equilibrium set contains a family of steady turning states. Near upright straight rolling, a linear invariant restricts the compatible targets to an initial-condition-dependent plane. The intersection of this plane with the equilibrium set gives candidate terminal states. This construction explains why negative assigned poles alone do not ensure that both lean and turning vanish. It also motivates controllers that attract the state toward the equilibrium geometry while selecting an appropriate target within it.
+
+This report covers work recorded from August through November 27, 2026. Section~2 summarizes the modeling and analysis methods. Section~3 develops the planes, surfaces, and controllability decomposition. Section~4 describes the manifold controllers. Section~5 presents numerical results and their operating conditions. Sections~6 and 7 discuss the limitations and conclusions. Appendix~A records the main development milestones and reproduction sources.
+
+\section{Methods and System Modeling}
+\subsection{Platform and implementation constraints}
+The hardware architecture documented during the semester includes a FAULHABER LM2070 lateral linear motor, an HO10025 wheel motor, a BNO085 inertial sensor, and an STM32WB55RG controller. Motor communication and computer-side logging support controller implementation and parameter studies. These components provide the context for the simulation constraints; the new manifold-control results reported below are numerical results.
+
+The existing hardware documentation lists $220$ mm total linear-motor travel, a firmware peak-force limit of $27.5$ N, and a continuous-force rating of $9.2$ N. Some manifold studies instead use a conservative $\pm75$ mm travel target, while exploratory simulations allow $\pm0.4$ m or disable travel limits. These are different study assumptions. Completing a simulation with a $0.4$ m rod limit cannot establish feasibility on the physical platform. Likewise, a peak force below $27.5$ N does not establish continuous thermal feasibility.
+
+The semester's sensing work examined orientation uncertainty, angular-rate measurements, communication timing, and feedback delay. These issues matter because the useful recovery angles can be comparable to orientation errors. The ideal continuous-feedback simulations do not reproduce a complete sensor, communication, and embedded-actuator chain. Their role is to assess dynamic mechanisms and candidate control laws before experimental deployment.
+
+\subsection{Reduced lateral analysis and safety}
+The early reduced model used lean angle $\theta$, rod displacement $r$, and their associated rates to study balancing near a fixed configuration. Its static equilibrium curve has the form
+\begin{equation}
+ r_{\mathrm{eq}}(\theta)=C_r\tan\theta,\qquad
+ F_{\mathrm{eq}}(\theta)=m_r g\sin\theta,
+\end{equation}
+where $C_r$ depends on the mass distribution and geometry. This curve immediately separates two objectives: reaching an equilibrium and reaching the upright origin. A force law that only attracts the state to the curve can settle at a nonzero lean.
+
+Eigenvalue and eigenvector studies examined how lean and rod displacement participate in each mode. Parameter studies considered moving mass, inertia, and body geometry. These studies showed why asymptotic stability of a linear approximation is insufficient as a physical design criterion: transient amplification can exhaust rod travel before the unstable motion is arrested.
+
+Safety work extended the position constraint into a position--velocity analysis. Force-limited braking regions and higher-order control-barrier-function bounds distinguish being inside the end stops from being able to stop before reaching them. A fast outward-moving rod can already be unrecoverable even when its instantaneous position is admissible. These analyses inform the future constrained implementation; they are not a validated safety certificate for every manifold controller in this report.
+
+Friction studies also examined sinusoidal tracking with viscous and Coulomb friction. On each sliding interval, the tracking dynamics take the form
+\begin{equation}
+ m\ddot x+(D+b)\dot x+Px
+ =PA\sin(\omega t)+DA\omega\cos(\omega t)-C_f\operatorname{sgn}(\dot x).
+\end{equation}
+Piecewise solutions describe amplitude and phase changes caused by friction. The sliding assumption excludes sticking, and the full-model studies use different stated damping values rather than a single universally identified friction model.
+
+\subsection{Full nonlinear state and equations}
+The full model uses seven configuration coordinates,
+\begin{equation}
+ q=[\psi,\theta,\phi,r,\gamma,x_G,y_G]^T,
+\end{equation}
+where $\psi$ is heading, $\theta$ is lateral lean, $\phi$ is wheel phase, and $\gamma$ is longitudinal body tilt. The wheel-center position is $(x_G,y_G)$. Five pseudovelocities incorporate the rolling constraints:
+\begin{equation}\label{eq:pseudo}
+\begin{aligned}
+ \sigma_1&=\dot\theta,&
+ \sigma_2&=\dot\phi+\dot\psi\sin\theta,&
+ \sigma_3&=\dot\psi\cos\theta,\\
+ \sigma_r&=\dot r-R\dot\theta,&
+ \sigma_g&=\dot\gamma+\dot\psi\sin\theta.
+\end{aligned}
+\end{equation}
+The implemented state ordering is
+\begin{equation}
+ x=[\sigma_1,\sigma_2,\sigma_3,\sigma_r,\sigma_g,
+ \psi,\theta,\phi,r,\gamma,x_G,y_G]^T.
+\end{equation}
+The inputs are lateral force $F$ and wheel torque $M_2$. In the public implementation convention, the force sign is $F=-F_1$ relative to the alternative derivation notation. Consistent force signs are essential when comparing formulas and simulation code.
+
+The equations are assembled as
+\begin{equation}\label{eq:full}
+ M(q)\dot\sigma+C_0(q,\sigma)-D_u u=0,\qquad
+ \dot q=k(q,\sigma),\qquad u=[F,M_2]^T,
+\end{equation}
+where $C_0$ includes gravity, velocity coupling, and passive damping, and
+\begin{equation}
+ D_u=\begin{bmatrix}R&0\\0&1\\0&0\\1&0\\0&-1\end{bmatrix}.
+\end{equation}
+Thus the same lateral force acts in the roll and rod equations, while wheel torque acts oppositely on the wheel and body coordinates. The yaw row has no direct actuator input. This structure is important for the controllability analysis.
+
+The kinematics needed for feedback include
+\begin{equation}\label{eq:kinematic}
+\begin{aligned}
+ \dot\psi&=\sigma_3/\cos\theta,& \dot\theta&=\sigma_1,\\
+ \dot\phi&=\sigma_2-\sigma_3\tan\theta,&
+ \dot r&=R\sigma_1+\sigma_r,\\
+ \dot\gamma&=\sigma_g-\sigma_3\tan\theta.
+\end{aligned}
+\end{equation}
+In particular, $\sigma_r$ is not the physical rod velocity, and $\sigma_3$ equals yaw rate only at zero lean. Mixing these quantities would change both feedback and equilibrium calculations.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Nominal full-model parameters used in the current configuration. Individual studies override damping or other settings as stated.}
+\begin{tabular}{llr}
+\toprule Symbol & Description & Value \\
+\midrule
+$R$ & Wheel radius & $0.253$ m\\
+$m_w$ & Wheel mass & $2.436$ kg\\
+$m_r$ & Moving rod assembly mass & $2.300$ kg\\
+$m_p$ & Body mass & $2.799$ kg\\
+$h$ & Body center offset & $0.025$ m\\
+$J_{W1},J_{W2}$ & Wheel inertias & $0.0909992,\ 0.0459143$ kg m$^2$\\
+$J_R$ & Rod assembly inertia parameter & $0.0517629$ kg m$^2$\\
+$J_{Px},J_{Py},J_{Pz}$ & Body inertias & $0.0129042,\ 0.0209022,\ 0.0111871$ kg m$^2$\\
+$g$ & Gravitational acceleration & $9.81$ m/s$^2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Numerical evaluation}
+MATLAB implementations separate model equations, controller design, integration, and post-processing. Local Jacobians are evaluated at the selected operating point, and gains are recomputed when the design changes. Numerical integration then evaluates the controller in the full nonlinear plant. Metrics include peak lean, maximum rod displacement, terminal lean, input demand, saturation, and the actual integration duration.
+
+This report reanalyzes saved numerical records and the corresponding derivations in the project repository \cite{repo}. Historical results retain their original gains, initial conditions, damping, limits, and horizons. Recent code revisions are discussed separately where the saved records predate the current default. This distinction is necessary because changing a reference formula or initial yaw rate changes the meaning of a comparison.
+
+\section{Identification of Planes and Equilibrium Geometry}
+\subsection{The linear invariant plane}
+Let $V=v/R$ denote nominal wheel-phase rate, and define
+\begin{equation}
+ c=J_{Pz}+J_R+J_{W2},\qquad \kappa=\frac{J_{W1}V}{c}.
+\end{equation}
+Linearization about upright straight rolling at fixed $V$ gives
+\begin{equation}
+ \dot\sigma_3=-\kappa\sigma_1,\qquad \dot\theta=\sigma_1.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:plane}
+ \sigma_3+\kappa\theta=C_0,\qquad
+ C_0=\sigma_3(0)+\kappa\theta(0).
+\end{equation}
+In $(\theta,r,\sigma_3)$ space this is a plane parallel to the rod axis. Its slope depends on speed, and its offset depends on the initial state. The identification here is analytical: it follows from the model and is checked against the controllability structure, rather than being an empirical plane fit to hardware data.
+
+For a lean-only perturbation, $\sigma_3(0)=0$ and $C_0=\kappa\theta_0$. Within this linear model, a zero-lean target requires $\sigma_{3e}=C_0$, generally a nonzero turning rate. Alternatively, zero terminal turning requires $\theta_e=C_0/\kappa=\theta_0$. This explains the residual offset that appeared in early pole-placement studies. A pole change cannot alter the conserved coordinate of this fixed linear model. The conclusion is local to that model and does not rule out nonlinear maneuvers or variable-speed strategies.
+
+\subsection{The equilibrium plane and nonlinear equilibrium sheet}
+Define the constants
+\begin{equation}
+\begin{aligned}
+ G_\ell&=g[R(m_p+m_w)+hm_p],\\
+ L&=J_{W1}+R^2(m_p+m_w)+Rhm_p,\\
+ G_T&=G_\ell+Rm_rg,\qquad H=L+R^2m_r.
+\end{aligned}
+\end{equation}
+The local equilibrium relation is
+\begin{equation}\label{eq:eqplane}
+ gm_r r=G_T\theta+HV\sigma_3.
+\end{equation}
+This is a second plane in the same three coordinates. It describes the first-order balance among gravity, rod offset, and rolling--yaw coupling. Intersecting Equations~\eqref{eq:plane} and \eqref{eq:eqplane} produces a line of compatible linear relative equilibria. Prescribing $\theta_e$ selects a point on this line.
+
+At finite angles, the plane becomes a nonlinear equilibrium sheet. Let $\Omega=\dot\psi$ and impose $\gamma=0$, constant $\theta,r,\Omega,V$, and zero pseudovelocity accelerations. The steady pseudovelocities are
+\begin{equation}\label{eq:steady}
+ \sigma_e=[0,V+\Omega\sin\theta,\Omega\cos\theta,0,\Omega\sin\theta]^T.
+\end{equation}
+The steady input is
+\begin{equation}\label{eq:force}
+\begin{aligned}
+ F_e=\mathcal F(\theta,\Omega,r)
+ &=m_r[R(V+\Omega\sin\theta)\Omega\cos\theta
+       +g\sin\theta-r\Omega^2\cos^2\theta],\\
+ M_{2e}&=B_PV.
+\end{aligned}
+\end{equation}
+Eliminating force from the roll and rod equations gives
+\begin{equation}\label{eq:sheet}
+\begin{aligned}
+ \mathcal E(\theta,\Omega,r)={}&-G_T\sin\theta+gm_r r\cos\theta\\
+ &-V\Omega(H\cos\theta+Rm_r r\sin\theta)\\
+ &+\Omega^2[(K_T+m_r r^2)\sin\theta\cos\theta
+             +Rm_r r\cos(2\theta)]=0,
+\end{aligned}
+\end{equation}
+where $K_T=c-J_{Py}-m_ph^2-Rm_ph-H$. The small-displacement root connected to straight rolling defines $r=\mathcal R(\theta,\Omega)$. Selecting this branch avoids switching to a distant algebraic root.
+
+These are relative equilibria. Lean, rod position, body tilt, and rates remain constant, but heading, wheel phase, and global position continue to evolve. Therefore the full twelve-state derivative is not zero during steady rolling or turning. Equilibrium verification must test the dynamic residuals and the intended kinematics separately.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.80\linewidth]{geometry.png}
+\caption{Analytical local geometry at $v=1.2$ m/s for a $1.5^\circ$ lean-only initial condition. Blue is the linear equilibrium plane; yellow is the initial-condition invariant plane; teal is their intersection. The diamond selects zero lean with residual turning. This is a geometry illustration, not a simulated trajectory.}
+\label{fig:geometry}
+\end{figure}
+
+\subsection{The zero force plane and eigenline}
+The local steady-force expression is $F_e=m_r(g\theta+RV\sigma_3)$. Setting it to zero identifies a third plane,
+\begin{equation}\label{eq:zeroforce}
+ g\theta+RV\sigma_3=0.
+\end{equation}
+This plane expresses a force condition, not complete dynamic equilibrium. It must also satisfy Equation~\eqref{eq:eqplane}. Their intersection is the zero-force equilibrium line with tangent
+\begin{equation}
+ v_0=[0,0,c_r,c_\theta,1]^T,\quad
+ c_r=\frac{V(gL-RG_\ell)}{g^2m_r},\quad c_\theta=-\frac{RV}{g},
+\end{equation}
+in the order $[\sigma_1,\sigma_r,r,\theta,\sigma_3]$. This neutral direction motivated eigenline feedback.
+
+The nonlinear zero-force surface is instead
+\begin{equation}
+ g\sin\theta+RV\sigma_3+R\sigma_3^2\tan\theta-r\sigma_3^2=0.
+\end{equation}
+Its intersection with the nonlinear equilibrium sheet gives a curved zero-force equilibrium branch. Existing geometry checks evaluate full-model residuals on this branch and verify that its origin tangent agrees with $v_0$. The distinction between plane, surface, line, and curve is therefore a modeling distinction, not merely a plotting choice.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.88\linewidth]{plane_projection.png}
+\caption{Lean--yaw projection of the initial-condition plane and zero-force equilibrium tangent at $1.2$ m/s. The zero-lean target on the initial-condition plane generally requires nonzero steady force and rod offset; it need not lie on the zero-force branch.}
+\end{figure}
+
+\subsection{Controllability and compatible target selection}
+For the five-state balancing model $y_b=[\sigma_1,\sigma_r,r,\theta,\sigma_3]^T$, the controllability matrix has rank four at the studied straight-rolling reference. With $\eta=\sqrt{1+\kappa^2}$, its normalized left-null vector is
+\begin{equation}
+ w_b=\eta^{-1}[0,0,0,\kappa,1]^T,\qquad
+ w_b^TA_b=0,\quad w_b^TB_b=0.
+\end{equation}
+The compatible target satisfies $w_b^T(y_{b0}-y_{be})=0$, which gives
+\begin{equation}\label{eq:target}
+ \Omega_e=\sigma_3(0)+\kappa[\theta(0)-\theta_e],\qquad
+ r_e=\frac{G_T\theta_e+HV\Omega_e}{gm_r}.
+\end{equation}
+Here $\Omega_e$ is the local model's yaw pseudovelocity reference and equals physical yaw rate at $\theta_e=0$. Finite-angle calculations use $\Omega_e=\sigma_{3e}/\cos\theta_e$.
+
+An orthonormal basis $T_b$ of $w_b^\perp$ gives a controllable four-state system. On the compatible subspace, the projected error can be written
+\begin{equation}
+ z_b=[\sigma_1,\sigma_r,r-r_e,\eta(\theta-\theta_e)]^T.
+\end{equation}
+Feedback is designed for $A_c=T_b^TA_bT_b$ and $B_c=T_b^TB_b$. This removes the uncontrollable coordinate from the Riccati problem while retaining its role in selecting the target.
+
+The general turning design uses nine relative coordinates, excluding wheel phase and global position. At the accepted operating points, a numerical singular-value decomposition identifies eight controllable directions and one left-null direction. The yaw-rate target is selected by solving $w(\Omega)^T[y_0-y_e(\Omega)]=0$, followed by projected LQR. Numerical rank depends on scaling and tolerance. Compatibility at a turning linearization is a local design condition, not an exact nonlinear reachability theorem.
+
+\section{Manifold Controller Development}
+\subsection{Transverse LQR about a turning reference}
+The initial full-model manifold controller selects a steady turning reference, computes the local controllable subspace, and applies
+\begin{equation}
+ u=\operatorname{sat}(u_e-Ke),\qquad
+ K=K_cT^T,\qquad K_c=\operatorname{LQR}(T^TAT,T^TB,T^TQT,R_u).
+\end{equation}
+Heading error is measured relative to $\psi_r(t)=\psi_{e0}+\Omega_e t$ and wrapped to a principal angular interval. Stable projected poles describe attraction in the selected transverse directions. They do not imply that every coordinate of the full moving robot converges to a fixed value.
+
+This controller makes the target compatible with the initial local neutral coordinate instead of demanding an arbitrary straight-upright state. Nevertheless, the nonlinear trajectory can drift away from the original plane, so compatibility reduces a design mismatch without eliminating all terminal error.
+
+\subsection{Nonlinear feedforward and rod references}
+Later balancing controllers retain four lateral feedback terms while separating force feedforward from rod-reference selection:
+\begin{equation}\label{eq:balance}
+ F=F_{\mathrm{ff}}-\ell_1\sigma_1-\ell_2\sigma_r
+     -\ell_3(r-r_{\mathrm{des}})-\eta\ell_4(\theta-\theta_e).
+\end{equation}
+Force feedforward is either the fixed equilibrium value or the current-state expression $\mathcal F(\theta,\Omega,r)$. Independently, $r_{\mathrm{des}}$ is either the fixed target $r_e$ or the current nonlinear root $\mathcal R(\theta,\Omega)$. Current-state force uses the actual rod position; the equilibrium root supplies a desired rod position. These quantities serve different purposes.
+
+The longitudinal controller remains
+\begin{equation}
+ M_2=B_PV-K_l[\dot\phi-V,\dot\gamma,\gamma]^T,
+\end{equation}
+with rates recovered from Equation~\eqref{eq:kinematic}. Most recent comparisons use $B_P=0$.
+
+Updating a reference changes the feedback dynamics. Replacing a fixed rod target by a state-dependent equilibrium root while retaining the old gain can fail. A separate design therefore linearizes the new error map and the current-state force law together. This is an important result of the development process: a more accurate equilibrium expression does not automatically improve an existing closed-loop controller.
+
+\subsection{Simultaneous curve and point feedback}
+Another controller uses the intersection of the nonlinear equilibrium sheet with the original linear invariant plane:
+\begin{equation}
+ \sigma_{3c}(\theta)=C_0-\kappa\theta,\quad
+ \Omega_c(\theta)=\frac{C_0-\kappa\theta}{\cos\theta},\quad
+ r_c(\theta)=\mathcal R(\theta,\Omega_c(\theta)).
+\end{equation}
+Define the normal error vector
+\begin{equation}
+ e_c=[\sigma_1,\sigma_r,r-r_c(\theta),\sigma_3+\kappa\theta-C_0,
+       \dot\phi-V,\dot\gamma,\gamma]^T.
+\end{equation}
+The lateral force combines strong curve attraction and weaker point selection:
+\begin{equation}\label{eq:intersection}
+ F=F_c(\theta)-k_n(C_s)_{1,:}e_c-k_t(C_p)_{1,:}(\chi-\chi_*),
+ \qquad k_n=20,\quad k_t=1,
+\end{equation}
+where $F_c=\mathcal F(\theta,\Omega_c,r_c)$ and
+$\chi=[\sigma_1,\sigma_2,\sigma_3,\sigma_r,\sigma_g,\theta,r,\gamma]^T$.
+The requested point has $\theta_*=0$. Both terms act continuously from the beginning; there is no stage switch. Wheel torque is regulated by the independent longitudinal controller.
+
+The weak point term is a feedback bias through the same lateral actuator, not an independently actuated tangent direction. The numerical results consequently need to establish whether the point is reached. Curve capture alone cannot supply that conclusion.
+
+\section{Numerical Results}
+\subsection{Early pole placement and residual offsets}
+September studies compared open lateral motion, different rod masses, damping, and pole-placement responses. In the lateral open-loop cases, longitudinal body feedback remained active. Thus ``open loop'' referred to lateral force, not to the entire robot. Persistent lean and rod oscillations, together with heading drift, motivated the subsequent equilibrium and invariant analysis.
+
+The saved pole-tolerance study used $m_r=2.3$ kg, $B_R=6.5$ N s/m, and unlimited force and torque. At $2.375$ m/s, lateral poles centered near $-2$ or $-4$ allowed a largest tested initial lean of $1^\circ$ to complete 30 s, but only $0.001^\circ$ met the combined near-zero lean, heading, body-angle, and rod-position criterion. These values are grid outcomes, not exact recovery boundaries. The gap between completion and near-zero regulation was a major reason to examine compatible turning targets rather than continue changing pole locations alone.
+
+\subsection{Speed dependence of manifold recovery}
+An archived full-model manifold sweep used an initial lean of $1^\circ$, a zero-lean target, zero rod damping, and a 5 s horizon. The speed-dependent reference and gain were recalculated for each case. Figure~\ref{fig:speed} and Table~\ref{tab:speed} summarize the saved records.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{speed_study.png}
+\caption{Archived 5 s full-model manifold sweep with initial lean $1^\circ$ and $B_R=0$. Increasing nominal speed reduces the first lean peak over this sampled range. The target rod offset increases with speed while the peak rod excursion initially decreases. Points are saved simulation metrics, not new simulation runs.}
+\label{fig:speed}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Selected records from the same 5 s manifold sweep. All cases completed; none passed the stored target criterion at 5 s.}
+\label{tab:speed}
+\begin{tabular}{rrrrr}
+\toprule
+Speed (m/s) & First lean peak ($^\circ$) & Lean at 5 s ($^\circ$) & Peak $|r|$ (mm) & Yaw rate at 5 s (rad/s)\\
+\midrule
+1.0 & 5.296 & $-0.418$ & 63.14 & 0.08173\\
+1.2 & 4.424 & $-0.251$ & 47.93 & 0.08642\\
+1.6 & 3.195 & $-0.105$ & 27.65 & 0.10148\\
+2.0 & 2.486 & $-0.046$ & 27.16 & 0.11940\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The maximum real transverse pole is negative at each saved operating point, yet the finite-time trajectories retain terminal lean and rate errors. Faster nominal rolling improves the first lean peak on this grid, but does not establish a monotonic global recovery envelope. In particular, the yaw-rate values show that near-upright recovery is accompanied by continued turning.
+
+The transient also has a direct mechanical explanation. For the lean-only initial condition, the full model gives
+\begin{equation}
+ \ddot\theta(0)=\frac{RF_0+G_\ell\sin\theta_0}{I_\ell},\qquad
+ I_\ell=J_{Px}+J_R+J_{W2}+R^2(m_p+m_w)+2Rhm_p+m_ph^2.
+\end{equation}
+If this acceleration points outward, an initial lean increase is unavoidable for the selected law. At this instant yaw is zero, so speed affects the acceleration through the designed force $F_0$, not through a nonzero initial gyroscopic term. This connects gain and target selection to observed overshoot.
+
+\subsection{Gain tuning and controller comparisons}
+The latest saved lean-only force-feedforward scan evaluated 3,025 gain candidates around the prior design at $v=1.2$ m/s, $\theta_0=1.5^\circ$, and $r_0=\dot\psi_0=0$. The 20 s scan used the earlier linear-reference current-state force law in the full nonlinear plant. Candidate 3024 reduced the absolute peak lean from $5.4584^\circ$ to $5.1368^\circ$. Peak rod displacement decreased from $61.08$ to $57.64$ mm, while peak force increased from $12.87$ to $16.56$ N. The final lean remained approximately $-0.052^\circ$. The improved transient therefore involved a higher force demand, rather than improvement in every metric.
+
+A separate centered-rod intersection scan used the same speed and initial lean but an initial yaw rate of $0.05$ rad/s. Candidate 1718 reduced peak lean from $6.5408^\circ$ to $5.9070^\circ$ and peak rod travel from $74.90$ to $68.93$ mm. It completed 20 s without saturation, but the final lean was approximately $1.5212^\circ$. It satisfied the scan's low-rate settling conditions without reaching the requested zero-lean point. The different initial yaw rates prevent these two scans from serving as a matched ranking of controller families.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=\linewidth]{gain_study.png}
+\caption{Within-controller tuning comparisons from saved validation records. Both studies start at $1.5^\circ$ lean and $1.2$ m/s, but use different initial yaw rates. Reduced peak lean is accompanied by increased peak force. The force-feedforward scan predates the nonlinear-reference update.}
+\end{figure}
+
+\subsection{Nonlinear reference updates and recovery limits}
+The subsequent nonlinear current-state force update retained the tuned fixed-rod gain. Its documented default completed 20 s from $1.5^\circ$ lean with a peak of approximately $5.1361^\circ$. Simply changing the rod reference to the current equilibrium root caused the same gain to reach the $0.4$ m rod stop at about $0.698$ s. This failure isolated the need to redesign the feedback for a moving rod reference.
+
+With a separately designed current-rod controller using $Q_{\mathrm{error}}=\operatorname{diag}(2,2,20,20)$ and force-cost weight $0.1$, the recorded $\pm1.5^\circ$ cases completed 20 s, with peak lean about $5.946^\circ$ and peak rod displacement about $69.1$ mm. A $3^\circ$ case peaked near $13.05^\circ$ and required about $160.2$ mm of rod displacement. The latter exceeds the hardware's centered stroke even though it is below the exploratory simulation limit.
+
+An initial-angle scan with unlimited force and a $0.4$ m rod stop bracketed recovery for this simple current-rod controller between $4.109375^\circ$ and $4.11328125^\circ$. The reference-rate variant had a slightly smaller bracket, $4.00390625^\circ$ to $4.0078125^\circ$. These are one-dimensional slices with other initial states fixed, not complete regions of attraction. Removing the rod stop did not produce general recovery: the documented $4.2^\circ$ case reached the $45^\circ$ lean cutoff near $2.6985$ s and, in an extended run, the $89^\circ$ cutoff near $6.089$ s.
+
+Additional trials introduced desired rod-rate feedback and cubic lean feedback. The rod-rate term did not enlarge the tested recovery slice. A negative cubic coefficient improved peak lean in a selected unlimited-force experiment, while a nearby stronger coefficient failed a stop condition. These trials support further tuning but do not establish robustness or a larger hardware recovery envelope.
+
+\subsection{Critical speed studies}
+The semester also investigated how simple feedback changes affect local speed-dependent stability. For the fixed $2.3$ kg rod parameter set, rod-centering PD together with longitudinal body PD produced a low linearized boundary of approximately $1.588584$ m/s and another boundary at $3.144993$ m/s. The tested lean-feedback additions did not lower the low boundary. Enforcing the longitudinal body angle exactly also did not improve it.
+
+Nonlinear trajectories near a local boundary need careful interpretation because longitudinal PD does not hold speed fixed. Some bounded oscillatory trajectories crossed the nominal boundary as their speed changed. A separate 1,000 s tilt-event study bracketed a finite-horizon transition between initial speeds $1.501900$ and $1.501950$ m/s for a particular initial disturbance. This is different from the eigenvalue boundary and includes substantial speed drift. Neither result is a universal minimum operating speed for the manifold controllers.
+
+\section{Nonlinear Plane Drift and Discussion}
+\subsection{Why the linear plane is approximate}
+The nonlinear yaw equation makes the limitation of Equation~\eqref{eq:plane} explicit. Under $\gamma=\dot\gamma=0$ and fixed wheel-phase rate $V$, define
+\begin{equation}
+ A_r=J_{Px}+J_R+J_{W2}-J_{Py}-J_{W1}+m_rr^2.
+\end{equation}
+Then
+\begin{equation}\label{eq:nonlinear-yaw}
+ \dot\sigma_3=
+ \frac{-J_{W1}V\sigma_1-2m_rr\sigma_3\sigma_r
+ +\sigma_1\sigma_3[Rm_rr\tan^2\theta+A_r\tan\theta]}
+ {c+m_rr^2-Rm_rr\tan\theta}.
+\end{equation}
+The first-order approximation recovers $\dot\sigma_3=-\kappa\sigma_1$. Away from the origin, rod motion, changing inertia, and finite lean introduce additional terms. Full-plant speed and body transients add further model-reduction mismatch. The plane remains a useful local organizing principle, but the actual trajectory need not remain on its original level set.
+
+One higher-order candidate examined during the semester is
+\begin{equation}
+ \mathcal H=\sigma_3[(c+m_rr^2)\cos\theta-Rm_rr\sin\theta]
+             +J_{W1}V\sin\theta.
+\end{equation}
+Its level surface gives a curved alternative to the linear plane, but it is not generally a conserved quantity for the moving-rod nonlinear system. The recorded stable $4.1^\circ$ forward trial reduced maximum normalized residual from approximately $0.665$ to $0.205$ rad/s when this expression replaced the linear plane. Improvement was not uniform in the failing $4.2^\circ$ trial. Level-set residuals also are not Euclidean distances to surfaces with arbitrary coordinate scaling.
+
+\subsection{Path dependence and local drift bounds}
+Further analysis rewrote the reduced yaw constraint in dimensionless coordinates $u=c\sigma_3/(J_{W1}V)$ and $\rho=r/\sqrt{c/m_r}$ as
+\begin{equation}
+ A\dot u+2\rho u\dot\rho+(1-Bu)\dot\theta=0.
+\end{equation}
+Here $A$ and $B$ depend on rod position and lean. A small closed loop in the $(\rho,\theta)$ projection can produce a net change in $u$. Thus endpoint rod displacement alone cannot generally bound the yaw-plane drift. The order and path of rod and lean motion matter.
+
+An integrating-factor construction gives a corrected scalar label $J=\mu u+\nu$ with
+\begin{equation}
+ \dot J=\dot\rho\,[\alpha(\rho,\theta)J+\beta(\rho,\theta)].
+\end{equation}
+For a fixed rod, this label is conserved within the reduced equation. When the rod moves, its drift is explicitly related to the rod path. Reference-relation corrections further connect the drift to an accumulated mismatch area, of the form $\int|\theta-g(\rho)|\,|\dot\rho|\,dt$. This gives a more informative explanation of approximate invariance than assuming that small final rod displacement implies small error.
+
+A separate local dissipation argument addresses why such an area can remain small. For the existing unsaturated \texttt{rolling\_balance} controller at $2.375$ m/s with $B_R=6.5$ N s/m, the full closed-loop relative model has a neutral direction and eight stable transverse directions near straight rolling. An implicitly defined equilibrium curve and a parameter-dependent Lyapunov function provide a local bound on the accumulated mismatch area in terms of initial transverse energy.
+
+This is a local existence result. A numerical nonlinear neighborhood radius has not been certified, and the argument does not apply automatically to the newer feedforward or intersection controllers. Numerical transverse spectra lose stability near $|r_e|=3.2945$ cm on the studied closed-loop curve, so the assumption cannot be extended to an entire $\pm10$ cm region. Combining this full-model area bound with the reduced yaw-drift equation also requires accounting for the reduction residual. These qualifications preserve the distinction between useful geometry, local analysis, and a global invariant theorem.
+
+\subsection{Implications for physical balancing}
+Three practical conclusions follow. First, the desired terminal motion must be specified. Small lean does not imply constant heading, and settled rates do not imply zero lean. A controller can successfully stabilize a turning motion while failing a straight-line objective.
+
+Second, constraints must be evaluated jointly. The recorded $1.5^\circ$ current-rod example requires about $69$ mm travel, leaving limited margin relative to a conservative $75$ mm target. The $3^\circ$ example requires considerably more than physical stroke. Force saturation, braking distance, thermal duty, and measurement delay can reduce the feasible envelope further.
+
+Third, improved geometric modeling must be accompanied by controller redesign and matched comparisons. The fixed-to-current rod-reference failure demonstrates this directly. Before claiming improvement, controllers need the same initial state, operating speed, plant, input limits, target, horizon, and recovery criterion. Historical gain-scan boundaries cannot be transferred to revised laws without recalculation.
+
+The next implementation step is to select one controller and test it under measured stroke and force limits, sensor uncertainty, delay, and discrete sampling. The existing barrier-function analysis can guide constraint handling, but feasibility must be rechecked for the coupled model. Experimental validation should record lean, yaw rate, rod position and velocity, speed, input demand, and stop reason together. Increased moving mass and hybrid actuation remain possible hardware directions, subject to the same acceleration, inertia, and travel tradeoffs.
+
+\section{Conclusion}
+This semester established a full nonlinear simulation and analysis framework for a moving-mass robotic unicycle and developed manifold-based balancing controllers. The main contribution is the connection between local geometry and control design: the linear invariant plane encodes an initial-condition-dependent neutral coordinate, the equilibrium plane describes compatible steady balance, and the zero-force plane identifies a special equilibrium direction. Their nonlinear extensions provide turning references, intersection curves, and feedforward terms.
+
+The numerical studies show that compatible target selection and redesigned feedback can recover toward near-upright rolling from selected lean disturbances. Gain tuning reduces transient lean in documented cases, while nonlinear rod-reference designs expose the tradeoff between recovery and required travel. The results also identify unresolved issues: substantial overshoot, residual turning or lean, sensitivity to feedback structure, and recovery limits that depend strongly on the imposed constraints.
+
+The plane-drift analysis explains why a linear invariant cannot be treated as an exact nonlinear conservation law. Path-dependent corrections and local dissipation provide a basis for quantifying this approximation. Overall, the work advances the project from reduced lateral stabilization toward a geometric full-model control framework, with constrained implementation and hardware validation remaining as the next stages.
+
+\begin{thebibliography}{9}
+\bibitem{vizi2025}
+M. B. Vizi, D. Tak\'acs, G. St\'ep\'an, and G. Orosz,
+``Integrating path-planning and control for robotic unicycles,''
+arXiv:2507.02700v1, July 2025.
+\bibitem{repo}
+S. Gao, \emph{Matlab\_Simu4Unicycle}, project source code, derivations, and saved numerical studies. Semester history through November 27, 2026; repository snapshot \texttt{55536df}.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Development Record and Reproduction Sources}
+\subsection{Semester milestones}
+The dates below identify recorded commits, rather than the exact dates on which every underlying task began or finished. Earlier work documented in an August report is treated as the semester's starting context where its original development date is uncertain.
+\begin{table}[H]
+\centering\small
+\caption{Principal milestones from the repository history.}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.16\linewidth}>{\raggedright\arraybackslash}X}
+\toprule Period & Commit examples & Recorded development\\
+\midrule
+August 4--12 & \texttt{c8cdeea}, \texttt{0315c9f} & Equilibrium linearization, eigenstructure, parameter effects, and consolidated hardware and lateral-control report.\\
+August 19--September 1 & \texttt{8730e77}, \texttt{369fcc5} & Equilibrium controllers, nonlinear tuning, recovery-angle analysis, and rod safety regions.\\
+September 10--22 & \texttt{6a67228}, \texttt{cb4b797} & MATLAB full-model implementation, friction work, open-loop studies, and pole-placement tolerance.\\
+September 27--October 6 & \texttt{4f767de}, \texttt{626af3d}, \texttt{b9e2bd3} & Additional feedback coordinates, equilibrium-manifold derivation, simplification, and turning-control algorithm.\\
+October 9--28 & \texttt{fa6aedb}, \texttt{696d0a2}, \texttt{96043e6} & Critical speed, overshoot versus speed, model conventions, and manifold control limits.\\
+November 10--27 & \texttt{ee45b77}, \texttt{45c99c7}, \texttt{55536df} & Equilibrium-direction methods, unified study entry points, feedforward and intersection comparisons, nonlinear reference refinements, and invariant geometry.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Code organization and result provenance}
+The full-model implementation is organized under \texttt{MATLAB/Full}. Its entry points are \texttt{run\_simulation.m}, \texttt{run\_parameter\_sweep.m}, and \texttt{run\_study.m}. The \texttt{config} directory contains physical parameters and preset-specific overrides. Dynamics, control laws, and simulation helpers are separated into their corresponding directories.
+
+Derivations are documented in the full-model LaTeX formula summary and analysis directory. Study entries cover manifold recovery, feedforward, intersection control, and eigenline comparisons. Names containing ``hardware'' denote hardware-oriented simulation settings, not physical experiments.
+
+Speed plots use the archived full-model manifold study CSVs. Gain plots use the theta-only force-feedforward and centered-rod intersection validation CSVs. Later updates are documented in the study README and controller derivations. Geometry figures are analytical illustrations. Historical references and initial conditions must be restored when reproducing earlier scans.
+
+\end{document}

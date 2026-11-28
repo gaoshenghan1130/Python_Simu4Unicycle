@@ -1,0 +1,111 @@
+ME490 本学期报告初稿：资料核对与后续修改
+范围：2026 年 8 月 1 日至 11 月 27 日
+仓库快照：55536df30564a1010a694dbe4d80c5362e788857
+
+一、报告定位
+英文报告参考附件的 Abstract / Introduction / Methods / Results / Discussion /
+Conclusion / References / Appendix 结构。附件署名 Yang Zhang，其纵向模型、
+MuJoCo 结果与实验数据没有当作本报告作者的个人成果使用。
+重点为 full model、plane/surface 的推导辨识、manifold controller 及其改进。
+“辨识”目前按模型推导、局部线性化与几何验证处理，不写成实验数据拟合。
+本文覆盖截至 11 月 27 日的进展，不是尚未结束学期的最终定稿。
+
+二、Git 主线
+使用 git log --since=2026-08-01 --all 核对所有可见分支；主线按 first-parent
+整理，避免合并带来的重复提交被当成两项成果。
+8/4 c8cdeea：RodMass 与 IMU noise 等分析。
+8/6 c875003：沿 equilibrium curve 线性化。
+8/7 3d6a8e3、21aae42：open-loop eigenvector 与系统参数。
+8/12 0315c9f：既有报告整合。提交时间不等于所有硬件工作实际完成时间，
+因此正文把部分硬件描述作为基础背景，没有声称所有硬件都在 8 月之后新完成。
+8/19 8730e77：equilibrium controller。
+8/23 585c691：非线性增益调参。
+8/26 818989e：倾角恢复范围分析。
+9/1 369fcc5：CBF 安全区域。
+9/10 6a67228：full model 移植 MATLAB。
+9/11—9/16：摩擦推导、参数调整与测试资料。
+9/20—9/22：full-model open loop / pole placement，cb4b797。
+9/27—9/29：更多反馈坐标、倾角范围、manifold 推导及简化。
+10/3 c85ea3a、10/6 b9e2bd3：relative equilibria 与控制算法。
+10/9 fa6aedb：critical speed。
+10/22 696d0a2、10/28 96043e6：manifold 文档、超调与控制限制。
+11/10 ee45b77：equilibrium direction 方法与公式总结。
+11/12 45c99c7：统一入口与目录整理。
+11/27 55536df：大量近期方法一起入库，包括 feedforward / intersection /
+nonlinear reference / invariant geometry。不能仅据该提交精确还原每个子方法开发日。
+
+三、几个 plane 的来源及边界
+1. 初值 invariant plane：sigma3 + kappa*theta = C0。
+   固定速度、直立直行线性化模型中严格成立；完整非线性模型中不是严格守恒量。
+2. equilibrium plane：gm_r*r = G_T*theta + H*V*sigma3。
+   完整平衡几何在原点附近的一阶近似，非线性时使用 E(theta,Omega,r)=0。
+3. zero-force plane：g*theta + R*V*sigma3 = 0。
+   这是零前馈力条件，单独不保证完整动力学平衡。
+4. equilibrium plane 与 zero-force plane 的交线：neutral eigenline。
+   对应非线性 zero-force equilibrium curve 在原点处的切线。
+5. equilibrium sheet 与初值 plane 的交线：intersection controller 的参考曲线。
+
+主要依据：
+latex/Full_Unicycle_Model__Formula_Summary/reducedController.tex
+latex/Full_Unicycle_Model__Formula_Summary/controllerUpdates.tex
+latex/Full_Unicycle_Model__Formula_Summary/nonlinearSigma3.tex
+Derivation/FullModel/analysis/general_turning_control_algorithm.md
+MATLAB/Full/analysis/eigenline/eigenline_geometry.m
+MATLAB/Full/analysis/eigenline/eigenline_zero_force_surface.m
+
+四、图表与数值来源
+图 1、图 2：根据正文局部模型重新绘制的解析几何图，不是实验或仿真轨迹。
+图 3 与速度表：
+MATLAB/Full/results/full_model_manifold_control_study/simulation_summary.csv
+MATLAB/Full/results/full_model_manifold_control_study/manifold_operating_points.csv
+工况：theta0=1 deg、目标 0 deg、BR=0、5 s；各速度重新设计参考与增益。
+所有 saved reached_target 均为 false，不写成已达到目标。
+
+图 4 的 force FF：
+MATLAB/Full/results/controller_gain_scan_theta_only_ff/state_ff_validation.csv
+候选 3024；v=1.2 m/s、theta0=1.5 deg、r0=0、初始 yaw=0、20 s。
+该扫描是较早的 linear-reference force FF 在 full nonlinear plant 中的结果。
+当前 nonlinear reference 默认值不是这个历史扫描，正文已分开。
+调参后 peak force 增加，不能写成所有指标都改善。
+
+图 4 的 intersection：
+MATLAB/Full/results/controller_gain_scan_rod0/intersection_validation.csv
+候选 1718；初始 yaw=0.05 rad/s，与 force FF 不同。
+final lean=1.521225987 deg，不能写成达到 zero lean。
+“settled”只说明该扫描设置的尾部速率等条件通过。
+
+后续 nonlinear reference、rod-rate、cubic feedback、4.1/4.2 deg 等结果：
+MATLAB/Full/studies/README.md
+Derivation/FullModel/analysis/feedforward_comparison.md
+这些为既有记录，本次没有重新运行 MATLAB。
+MATLAB 当前不在命令路径中，本次仅重新绘制解析几何与归档指标图。
+
+五、需要保留的事实区别
+小倾角 / near-upright 不等于直线运动，需看 yaw rate。
+完成 20/30 s 不等于到达目标，也不等于渐近稳定。
+数值初始倾角扫描是固定其他初值的一维切片，不是完整 ROA。
+0.4 m 的仿真 stop 不是实物 stroke；实物文档为 +/-0.11 m。
+部分 hardware-oriented profile 用 +/-0.075 m 作为更保守的目标。
+27.5 N 是峰值上限，连续额定力文档为 9.2 N，不能等同。
+manifold_hardware 是仿真入口名，不能据名称写成已做硬件实验。
+本次没有新增或声称 full-model manifold controller 的实物验证。
+
+六、最新证明的适用范围
+Derivation/FullModel/analysis/invariant_geometry/invariant_geometry_proof.tex
+Derivation/FullModel/analysis/invariant_geometry/area_dissipation_local_proof.tex
+涉及 reduced yaw constraint 的路径依赖、修正量、累计失配面积与局部耗散。
+局部耗散证明针对 rolling_balance、v=2.375、BR=6.5 的无饱和控制器，
+不是对所有 FF/intersection controllers 的统一证明；未认证数值非线性邻域半径。
+归一化 level residual 不等同于曲面的欧氏距离。
+
+七、后续可优先修改
+1. 按老师要求调整页数、标题、作者姓名顺序和引用样式。
+2. 若有 full-model manifold controller 的真实硬件日志，增加独立实验章节。
+3. 选一个最终 controller，统一初值、限位和目标，补正式 matched comparison。
+4. 当前插图以几何和归档汇总为主；若需要更多 trajectory / time histories，
+   用同一版本 MATLAB 设置导出后替换或补入，避免历史图与新默认配置混用。
+
+编辑入口：ME490_Fall_2026_Report.tex
+图源：build_figures.py；figures/ 下 PNG 随 LaTeX 一起保留。
+编译：在本目录运行 xelatex -interaction=nonstopmode -halt-on-error
+ME490_Fall_2026_Report.tex 两次。

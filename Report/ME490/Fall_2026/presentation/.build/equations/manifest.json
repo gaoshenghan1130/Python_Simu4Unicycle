@@ -1,0 +1,152 @@
+[
+  {
+    "name": "state",
+    "slide": 6,
+    "match": "x = [",
+    "formula": "\\mathbf{x}=\\begin{bmatrix}\\sigma_1&\\sigma_2&\\sigma_3&\\sigma_r&\\sigma_g&\\psi&\\theta&\\phi&r&\\gamma&x_G&y_G\\end{bmatrix}^{\\!\\mathsf T}",
+    "x": 75,
+    "y": 275,
+    "width": 564.586669921875,
+    "height": 51.87999979654948
+  },
+  {
+    "name": "model",
+    "slide": 6,
+    "match": "M(q)",
+    "formula": "\\mathbf M(\\mathbf q)\\,\\dot{\\boldsymbol\\sigma}+\\mathbf C_0(\\mathbf q,\\boldsymbol\\sigma)=\\mathbf D_u\\begin{bmatrix}F&M_2\\end{bmatrix}^{\\!\\mathsf T}",
+    "x": 75,
+    "y": 355,
+    "width": 450.47998046875,
+    "height": 51.87999979654948
+  },
+  {
+    "name": "kinematic1",
+    "slide": 6,
+    "match": "dθ/dt",
+    "formula": "\\dot\\theta=\\sigma_1,\\qquad\\dot\\psi=\\frac{\\sigma_3}{\\cos\\theta}",
+    "x": 75,
+    "y": 430,
+    "width": 288.66329333923443,
+    "height": 62.00000000000001
+  },
+  {
+    "name": "kinematic2",
+    "slide": 6,
+    "match": "dr/dt",
+    "formula": "\\dot r=R\\sigma_1+\\sigma_r,\\qquad\\dot\\phi=\\sigma_2-\\sigma_3\\tan\\theta",
+    "x": 75,
+    "y": 510,
+    "width": 471.90665690104163,
+    "height": 37.813334147135414
+  },
+  {
+    "name": "invariant_rates",
+    "slide": 9,
+    "match": "dσ₃/dt",
+    "formula": "\\dot\\sigma_3=-\\kappa\\sigma_1,\\qquad\\dot\\theta=\\sigma_1",
+    "x": 75,
+    "y": 280,
+    "width": 305.760009765625,
+    "height": 36.94666544596354
+  },
+  {
+    "name": "invariant",
+    "slide": 9,
+    "match": "σ₃ + κθ",
+    "formula": "\\boxed{\\sigma_3+\\kappa\\theta=C_0},\\qquad C_0=\\sigma_3(0)+\\kappa\\theta(0)",
+    "x": 75,
+    "y": 362,
+    "width": 508.01334635416663,
+    "height": 40.973332722981766
+  },
+  {
+    "name": "constants",
+    "slide": 9,
+    "match": "κ =",
+    "formula": "\\kappa=\\frac{J_{W1}V}{c},\\qquad c=J_{Pz}+J_R+J_{W2},\\qquad V=\\frac{v}{R}",
+    "x": 75,
+    "y": 447,
+    "width": 605.52001953125,
+    "height": 69.91999816894531
+  },
+  {
+    "name": "equilibrium",
+    "slide": 10,
+    "match": "gmᵣ",
+    "formula": "g m_r r=G_T\\theta+HV\\sigma_3",
+    "x": 785,
+    "y": 275,
+    "width": 276.55999755859375,
+    "height": 33.45333353678385
+  },
+  {
+    "name": "sheet",
+    "slide": 10,
+    "match": null,
+    "formula": "\\mathcal E(\\theta,\\Omega,r)=0",
+    "x": 785,
+    "y": 625,
+    "width": 187.413330078125,
+    "height": 34.13333384195963
+  },
+  {
+    "name": "zero_force",
+    "slide": 11,
+    "match": "gθ",
+    "formula": "g\\theta+RV\\sigma_3=0",
+    "x": 805,
+    "y": 267,
+    "width": 198.71999104817706,
+    "height": 33.45333353678385
+  },
+  {
+    "name": "balancing_states",
+    "slide": 12,
+    "match": "y = [",
+    "formula": "\\mathbf y=\\begin{bmatrix}\\sigma_1&\\sigma_r&r&\\theta&\\sigma_3\\end{bmatrix}^{\\!\\mathsf T}",
+    "x": 70,
+    "y": 249,
+    "width": 277.5199991861979,
+    "height": 51.87999979654948
+  },
+  {
+    "name": "neutral",
+    "slide": 12,
+    "match": "wᵀ",
+    "formula": "\\mathbf w^{\\mathsf T}=\\frac{1}{\\sqrt{1+\\kappa^2}}\\begin{bmatrix}0&0&0&\\kappa&1\\end{bmatrix}",
+    "x": 70,
+    "y": 355,
+    "width": 331.1717454372844,
+    "height": 76.0
+  },
+  {
+    "name": "target",
+    "slide": 12,
+    "match": "σ₃e",
+    "formula": "\\sigma_{3e}=\\sigma_3(0)+\\kappa\\bigl[\\theta(0)-\\theta_e\\bigr]",
+    "x": 70,
+    "y": 473,
+    "width": 356.6266682942708,
+    "height": 44.466664632161454
+  },
+  {
+    "name": "control",
+    "slide": 14,
+    "match": "F = Fff",
+    "formula": "F=F_{\\mathrm{ff}}-\\ell_1\\sigma_1-\\ell_2\\sigma_r-\\ell_3\\bigl(r-r_{\\mathrm{des}}\\bigr)-\\eta\\ell_4\\bigl(\\theta-\\theta_e\\bigr)",
+    "x": 75,
+    "y": 280,
+    "width": 638.9466552734375,
+    "height": 41.09333292643229
+  },
+  {
+    "name": "drift",
+    "slide": 17,
+    "match": null,
+    "formula": "\\dot\\sigma_3=-\\kappa\\sigma_1+\\Delta_{\\mathrm{nl}}(\\mathbf x)",
+    "x": 70,
+    "y": 276,
+    "width": 256.19999186197913,
+    "height": 34.13333384195963
+  }
+]
