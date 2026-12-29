@@ -1,0 +1,82 @@
+{
+  "objective": "20s integral[(theta/10deg)^2+((r-re)/0.1m)^2+0.05*(sigma1/0.5)^2+0.05*(rdot/0.1m/s)^2+0.1*(F/60N)^2]+2*last5s_mean[(theta/1deg)^2+((r-re)/0.01m)^2+((sigma3-sigma3e)/0.1)^2]+0.1*(peakF/60N)^2",
+  "description": "Each architecture independently optimized at initial lean 4deg; same cost and maximum search budget; no force clipping.",
+  "results": [
+    {
+      "controller": "four",
+      "feedforward": "with_ff",
+      "cost": 3.313351021087802,
+      "gains": [
+        -180.73220586364778,
+        283.5326517009044,
+        1342.1690855123163,
+        -731.0470084986829,
+        0.0
+      ],
+      "metrics": {
+        "end": 60.0,
+        "peak_lean_deg": 13.758942411857582,
+        "peak_mass_cm": 17.390414094030067,
+        "peak_force_N": 98.76669048986074,
+        "final_lean_deg": -0.2957625955585762
+      }
+    },
+    {
+      "controller": "four",
+      "feedforward": "without_ff",
+      "cost": 2.950553328840165,
+      "gains": [
+        -128.12547250033577,
+        205.94567438927967,
+        1167.4297595038322,
+        -624.6420202653346,
+        0.0
+      ],
+      "metrics": {
+        "end": 60.0,
+        "peak_lean_deg": 13.764697441841774,
+        "peak_mass_cm": 17.27995546416513,
+        "peak_force_N": 83.75405448031034,
+        "final_lean_deg": -0.09702651739106367
+      }
+    },
+    {
+      "controller": "five",
+      "feedforward": "with_ff",
+      "cost": 2.8817991297792305,
+      "gains": [
+        -87.56270469549301,
+        153.8329346662456,
+        1485.1426434814944,
+        -1424.0820336913762,
+        -200.7911471472721
+      ],
+      "metrics": {
+        "end": 60.0,
+        "peak_lean_deg": 13.472863392281004,
+        "peak_mass_cm": 16.734057415257396,
+        "peak_force_N": 96.4892990780729,
+        "final_lean_deg": 0.007724129270875166
+      }
+    },
+    {
+      "controller": "five",
+      "feedforward": "without_ff",
+      "cost": 2.884156826205138,
+      "gains": [
+        -115.78999515328654,
+        193.44876973867352,
+        1402.3946099746636,
+        -1014.8070671621659,
+        -83.06606410298066
+      ],
+      "metrics": {
+        "end": 60.0,
+        "peak_lean_deg": 13.456954644958484,
+        "peak_mass_cm": 16.74805332293253,
+        "peak_force_N": 96.0808828034867,
+        "final_lean_deg": 0.012274744871019271
+      }
+    }
+  ]
+}

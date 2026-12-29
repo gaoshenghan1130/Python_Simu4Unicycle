@@ -403,38 +403,63 @@ It exports state-space PNG + FIG and state-history PNG to
 `results/current_rod_4p2_extended`. These are mathematical-model simulations,
 not a ground-impact simulation after falling.
 
-`studies/plot_higher_order_invariant_backward.m` implements Gabor's Eq.12.10:
-H=sigma3*((c+mr*r^2)*cos(theta)-R*mr*r*sin(theta))+JW1*V*sin(theta).
-Each IC has its own H0=H(initial). The yellow surface is H=H0 (not a claimed
-exact invariant); the blue equilibrium sheet is unchanged. Defaults use the
-same simple current FF/current rod controller and gains as the 4.1/4.2-deg
-trials, no cubic/reference-rate term, unlimited F/rod displacement, full plant.
-Forward/backward horizons are both 20 s; backward means ode45 over [0,-T]
-with unchanged inputs, feedback and damping, not negated gains or initial rates.
-Theta/body stops are 89 deg. The inertia-matrix reciprocal condition number
-must remain above 1e-10; numerical errors retain only accepted solver points.
-Two figures (one per IC) show wide/local geometry and separate forward/backward
-residuals. Set plot_state_history=true for optional state/input figures.
-Save is disabled by default; save_figures=true exports state-space PNG+FIG
-and optional state-history PNG under results/higher_order_invariant_backward.
+`studies/run_invariant_comparison.m` is the single entry for the nonlinear
+invariant work. It replaces the earlier candidate-comparison, midpoint,
+residual, surface and validation scripts. From the repository root:
 
-Residuals compare (H-H0)/c with sigma3+kappa*theta-C0 in matching units rad/s;
-they are level-set residuals, not Euclidean distances to differently scaled
-surfaces. Eq.12.9 already has a nonzero reduced RHS; full pitch/speed transients
-add model-reduction mismatch, also recorded in study.metrics. The stable 4.1
-forward trial has max residual 0.665 -> 0.205 rad/s (linear -> Eq.12.10).
-The 4.2 forward trial reaches theta=89 deg near 6.089 s; Eq.12.10 has lower
-RMS drift but a larger endpoint maximum, so improvement is not uniform.
-Both backward trials reach |gamma|=89 deg near t=-0.118 s; this short full-plant
-branch cannot establish a remote past equilibrium. Removing the body guard
-led to extreme rod growth and an ill-conditioned inertia matrix, not a reliable
-long backward trajectory. `tests/test_approximate_invariant.m` independently
-checks Eq.12.9, backward-time sign and short-time backward/forward recovery.
-Current defaults for `plot_higher_order_invariant_backward.m` enable both
-state-space and state-history figures and export them automatically:
-state-space PNG + FIG and state-history PNG per IC (4.1 and 4.2 deg), six files
-under results/higher_order_invariant_backward. Set save_figures=false to
-turn off exports or plot_state_history=false to omit state-history figures.
+```matlab
+run('MATLAB/Full/studies/run_invariant_comparison.m')
+```
+
+The settings at the top select ICs, horizons, velocity, controller weights,
+plots and validation. Defaults reuse the original full-plant trajectories
+for 4.1/4.2-deg ICs with 20-s requested horizons and 89-deg lean/body guards.
+The original current-state force FF/current rod-reference controller is used;
+force and rod limits are disabled. Backward integration uses the unchanged
+closed loop. Actual stop times are recorded; backward divergence is not proof
+of a past equilibrium or a region-of-attraction boundary.
+
+The script compares the linear, baseline nonlinear, theta rearrangement, rod,
+fixed midpoint and constant three-form combinations.
+Cubic and state-dependent empirical corrections are excluded. By default,
+`options.tune_weights=false` uses the fixed `options.weights` constants
+[0.746066041172,-0.177218777588,0.431152736416], with no fitting or extra
+training simulations. Both combination labels use these constants in fixed
+mode. Set `options.tune_weights=true` to refit for this run: the single-IC fit
+uses `options.training_theta_deg`, and the common fit uses
+`options.common_training_theta_deg`, over `options.fit_duration`. Fits minimize
+time-weighted RMS drift; the original weights sum to one and may be negative.
+Tuning never edits the constants in the script. To persist a new common fit,
+copy `report.fit.common_weights` into `options.weights`. The mode is recorded
+in `report.fit.tuned`. Default comparison plots include linear, baseline,
+theta, rod, midpoint and the common combination.
+Time-weighted metrics cover the accepted run, first 4 s and before the first
+exit from |theta| <= 20 deg. Actual residuals use the full-model chain rule.
+The midpoint decomposition includes full-model mismatch. All candidate functions
+use fixed nominal V; the actual phi_dot=sigma2-sigma3*tan(theta) and
+v=R*phi_dot are plotted separately in the third comparison row.
+The derivation assumes constant phi_dot and gamma=gamma_dot=0; these are
+not imposed as constraints on the full-plant simulations.
+
+Fourteen optional one-factor-at-a-time conditions check initial lean/rates,
+speed and feedback scales. Speed changes use the same LQR design recipe.
+Physical rod velocity is initialized through sigma_r=rod_dot-R*theta_dot.
+Trajectories shared by fitting, comparisons and validation are computed once.
+All results remain available in `report` (metrics, runs, fits and figures).
+
+Five figures display by default: the forward drift/residual/speed comparison,
+and one 3D state-space plus one state-history figure per initial condition.
+Yellow surfaces use the common three-form combination. Nothing saves
+automatically. Fourteen-case validation is disabled by default; enable
+`options.run_validation` when needed. Plot switches are grouped at the top:
+`plot_comparison` (drift/residual/speed), `plot_state_space` (3D), and
+`plot_state_history` (state curves versus time) are independent. Disable all
+three for numerical results without those figures. Other plots are controlled by
+`options.plot_backward` and `options.plot_decomposition`;
+`options.surface_method` selects the yellow level surface. Optional
+`invariant_options` overrides support repeatable calls without editing defaults.
+The stand-alone backward-only and forward-endpoint retracing studies remain
+separate because they address different numerical questions.
 
 `studies/plot_current_rod_backward.m` is the standalone BACKWARD-ONLY entry
 point, using the same simple controller, gains, 4.1/4.2-deg ICs, and full plant.
@@ -445,3 +470,57 @@ This avoids squeezing the ~0.12-s backward branch against a 20-s forward run.
 State-space PNG+FIG and state-history PNG export by default to
 results/current_rod_backward. Same 89-deg lean/body and inertia-conditioning
 stops apply; actual stop reason/time are recorded in backward_study.metrics.
+
+`studies/run_variable_speed_invariants.m` is a separate, no-tuning study of
+three speed-corrected rearrangements and their fixed linear combination.
+It reuses the previous weights [0.746066041172,-0.177218777588,0.431152736416] without
+refitting, on unchanged full-plant 4.1/4.2-degree trajectories. Settings and
+`variable_speed_options` overrides are at the top; output is
+`variable_speed_report`. All ICs except lean and wheel speed are zero.
+It reconstructs V=phi_dot=sigma2-sigma3*tan(theta) and its analytic derivative,
+then substitutes sigma3_tilde=sigma3-R*mr*r*(V-V0)/D into each rearrangement.
+Full-model derivatives use the complete chain rule, including Vdot.
+The reduced Vdot cancellation still assumes gamma=gamma_dot=0; no exact
+full-plant conservation is asserted. A near-zero D invalidates the candidate.
+Five figures display: drift/residual/V/Vdot comparison, and four-panel 3D
+plus state histories for each IC. The four 3D yellow surfaces are explicitly
+V=V0 slices of four-variable candidate level sets. Actual V varies, so these
+are not unique three-dimensional invariant surfaces. No files auto-save.
+
+`studies/tune_variable_speed_invariants.m` enables optional tuning of only the
+three constant combination weights, preserving sum(weights)=1. It minimizes
+equal-case time-weighted RMS level drift over the first 4 s of both displayed
+ICs (4.1/4.2 deg), with no sign constraints. The two cases are training data,
+not independent validation. The same full-plant/controller simulations are
+reused for before/after evaluation. The comparison adds the previous fixed
+combination as a dashed curve; four-panel 3D plots use the tuned combination.
+Weights, training window and matrix conditioning are in variable_speed_report.fit.
+The original run_variable_speed_invariants entry still defaults to no tuning.
+
+`studies/compare_tuned_invariant_forms.m` compares NESTED three- and four-term
+fits on identical full-plant trajectories and the same fitting window.
+The original I_sigma/I_theta/I_r functions are unchanged. The fourth term is
+C=-R*mr*r*cos(theta)*(Vactual-V0)/c, with an independent coefficient kV.
+The original three weights sum to one; setting kV=0 recovers the three-term
+family exactly. Equal-case time-weighted RMS drift is minimized by linear
+least squares, and a non-increasing joint training objective is asserted.
+Individual IC errors or residual RMS need not decrease because only the
+joint drift objective is minimized. This replaces the earlier non-nested
+comparison of two different three-function bases.
+Compatible `variable_speed_report` trajectories are reused; otherwise the
+script simulates once without intermediate figures. One figure displays
+level drift, actual residual and V; the linear approximation
+I_L=sigma3+kappa*theta (fixed nominal V0) is included as a dotted reference
+in both the drift and residual panels; no files auto-save. Results are in
+`tuned_invariant_comparison` (original_fit and four_term_fit). Options may be
+overridden with `tuned_invariant_compare_options`. Both ICs enter fitting.
+
+The shared `rearranged_invariant_forms.m` now uses the integral theta form
+(mu*sigma3 + integral(mu*q)), matching the latest LaTeX. Its derivative
+includes parameter derivatives with respect to r, as evaluated by
+rod_parameter_invariant.m. All active fitting/comparison scripts use this
+shared basis; cached simulations may be reused because only state functions
+change. Cached evaluations/weights must be recomputed. Latest joint
+first-4-s weights for 4.1/4.2 degrees are [0.746066041,-0.177218778,
+0.431152736] for three terms, and [0.690061463,-0.032855612,0.342794148]
+plus kV=0.354414017 for the independent fourth velocity term.

@@ -1,0 +1,13 @@
+function plot_unlimited_straight_lqr
+base=fileparts(mfilename('fullpath'));out=fullfile(base,'Unlimited_Straight');s=load(fullfile(out,'study.mat'));cols=[0 .35 .7;.5 .06 .25];names={'Straight-point LQR','Equilibrium control'};
+f=figure('Visible','off','Color','w','Position',[50 50 1500 620]);tiledlayout(1,2,'TileSpacing','compact','Padding','compact');
+for panel=1:2,if panel==1,j=find(s.angles==2);else,j=find(s.angles==5);end;nexttile;hold on;h=gobjects(2,1);
+ for method=[2 1],r=s.runs{1,j,method};sty='-';if method==1,sty='--';end;h(method)=plot(rad2deg(r.X(:,1)),r.X(:,3),sty,'Color',cols(method,:),'LineWidth',2.5);plot(rad2deg(r.X(end,1)),r.X(end,3),'o','Color',cols(method,:),'MarkerFaceColor',cols(method,:),'HandleVisibility','off');end
+ plot(s.angles(j),0,'ko','MarkerFaceColor','k','HandleVisibility','off');grid on;xlabel('$\theta$ (deg)','Interpreter','latex');ylabel('$r$ (m)','Interpreter','latex');if panel==1,ttl='LQR recovers';else,ttl='LQR leaves upright domain';end;title(sprintf('%s: $\\theta_0=%g^\\circ$',ttl,s.angles(j)),'Interpreter','latex','FontWeight','normal');legend(h,names,'Location','northwest','FontSize',18);if panel==1,xlim([-1 14]);ylim([-.01 .22]);else,xlim([-5 87]);ylim([-.05 1.45]);end
+end
+set(findall(f,'Type','axes'),'FontName','Times New Roman','FontSize',22);exportgraphics(f,fullfile(out,'reduced_state.png'),'Resolution',160);close(f);
+f=figure('Visible','off','Color','w','Position',[50 50 1500 620]);tiledlayout(1,2,'TileSpacing','compact','Padding','compact');j=find(s.angles==2);
+for panel=1:2,nexttile;hold on;h=gobjects(2,1);for method=[2 1],r=s.runs{2,j,method};sty='-';if method==1,sty='--';end;if panel==1,x=rad2deg(r.X(:,7));y=r.X(:,9);else,x=r.t;y=rad2deg(r.X(:,7));end;h(method)=plot(x,y,sty,'Color',cols(method,:),'LineWidth',2.5);end;grid on;if panel==1,xlabel('$\theta$ (deg)','Interpreter','latex');ylabel('$r$ (m)','Interpreter','latex');legend(h,names,'Location','best','FontSize',18);else,xlabel('Time (s)');ylabel('$\theta$ (deg)','Interpreter','latex');end;end
+set(findall(f,'Type','axes'),'FontName','Times New Roman','FontSize',22);exportgraphics(f,fullfile(out,'full_state.png'),'Resolution',160);close(f);
+f=figure('Visible','off','Color','w','Position',[50 50 1500 330]);axis off;text(.02,.78,'$F_{\mathrm{LQR}}=-K_{\mathrm{LQR}}x$','Interpreter','latex','FontSize',29);text(.02,.43,'$e_r=r-C\tan\theta,\qquad \dot e_r=\dot r-C\sec^2\theta\,\dot\theta$','Interpreter','latex','FontSize',27);text(.02,.1,'$F_{\mathrm{eq}}=mg\sin\theta-k_r e_r-k_{\dot r}\dot e_r+k_\theta\theta+k_{\dot\theta}\dot\theta$','Interpreter','latex','FontSize',27);exportgraphics(f,fullfile(out,'reduced_laws.png'),'Resolution',160);close(f);
+end

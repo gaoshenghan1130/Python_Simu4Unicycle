@@ -1,0 +1,13 @@
+{
+  "force_law": "F = mr*g*sin(theta) - k1*s - d1*sdot + ktheta*theta + dtheta*thetadot",
+  "gains": {
+    "k1": 5584.31409504457,
+    "d1": 468.673544227765,
+    "ktheta": 84.7544639347663,
+    "dtheta": 56.583099697117
+  },
+  "force_limit_N": 27.5,
+  "initial_lean_deg": 1,
+  "model": "MATLAB/Lat/param/LatParam.m with physical-coordinate dynamics in LatModel_SignCorrection.m",
+  "validation": "Selected nonlinear reduced-model simulation only; peak travel exceeds +/-0.11 m physical stroke."
+}

@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/gaoshenghan1130/gsh-webpage",
+  "commit": "2e441eb44cc6c5900e1454042f799aa5683d89c0",
+  "source_type": "User-authored website documentation, not an audit of the implementation",
+  "topics_found": [
+    "best-attacker interception-time estimation",
+    "Python/C++ integration",
+    "UDP PyModule and RRCC protocol",
+    "competition and software screenshots"
+  ],
+  "chip_shot_prediction_found": false,
+  "linked_implementation_repository": "https://github.com/sjtu-src/Falcon2023/tree/dev",
+  "implementation_access": "Authentication required; no implementation inspected",
+  "metrics": "No measured prediction errors, protocol latency benchmarks or role-selection success rates supplied"
+}

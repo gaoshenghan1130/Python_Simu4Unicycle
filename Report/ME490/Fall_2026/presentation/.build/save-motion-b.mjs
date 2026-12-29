@@ -1,0 +1,1 @@
+import sharp from 'sharp';await sharp('/Users/gaoshenghan/.codex/generated_images/01a21fe1-ff56-7f93-968a-a3d106e8bef2/exec-74f3ba68-54c4-4d37-88b5-df1109aff031.png').resize({width:1280}).jpeg({quality:85}).toFile('Report/ME490/Fall_2026/presentation/Prototype_Media/equilibrium_upright_rod.jpg');

@@ -1,0 +1,58 @@
+{
+  "plant": "12-state nonlinear full model",
+  "controllers": "5D equilibrium feedforward versus naive zero-reference 4-state LQR",
+  "theta0_deg": 4,
+  "speed": 1.2,
+  "damping_BR": 0,
+  "damping_BP": 0,
+  "baseline_reference": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "force_clipping": false,
+  "torque_clipping": false,
+  "rod_stop": false,
+  "tilt_guard_deg": 85,
+  "equilibrium_feedforward": {
+    "recovered": true,
+    "completed": true,
+    "end_time": 60,
+    "peak_lean_deg": 19.603649408296224,
+    "peak_mass_m": 0.262228691737671,
+    "peak_force_N": 35.389542809328169,
+    "peak_torque_Nm": 0.10011527258981262,
+    "final_lean_deg": -0.032663481644351289,
+    "final_body_deg": 3.2166253466787143E-12,
+    "tail20_min_lean_deg": -0.032663482295799878,
+    "tail20_max_lean_deg": -0.032663481644342469
+  },
+  "pure_lqr": {
+    "recovered": false,
+    "completed": true,
+    "end_time": 60,
+    "peak_lean_deg": 30.630390819895663,
+    "peak_mass_m": 0.48122118285540272,
+    "peak_force_N": 110.98293055482469,
+    "peak_torque_Nm": 0.23827534099083272,
+    "final_lean_deg": -20.693621712807559,
+    "final_body_deg": 0.90560171775080167,
+    "tail20_min_lean_deg": -21.46674220142965,
+    "tail20_max_lean_deg": 30.630390819895663
+  },
+  "Keq": [
+    -42.982164294687685,
+    93.020264889913733,
+    496.38327804756182,
+    -506.91786046801371,
+    -64.430344440959743
+  ],
+  "Kpure": [
+    -143.8594702269464,
+    208.97121528278956,
+    1214.8999365969237,
+    -1095.7652734550854,
+    0
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "description": "Same optimized gains, initial condition and fixed target; entire current-state Fff toggled. No retuning.",
+  "speed": 1.2,
+  "initial_lean_deg": 4,
+  "theta_e": 0,
+  "r_e": 0.03438820584599088,
+  "sigma3_e": 0.2767899303748665,
+  "equilibrium_force": 0.7639402078346315,
+  "four_with_ff": {
+    "gains": [
+      -180.73220586364778,
+      283.5326517009044,
+      1342.1690855123163,
+      -731.0470084986829,
+      0.0
+    ],
+    "metrics": {
+      "end_time": 60.0,
+      "completed": true,
+      "peak_lean_deg": 13.758942411857582,
+      "peak_mass_cm": 17.390414094030067,
+      "peak_force_N": 98.76669048986074,
+      "final_lean_deg": -0.2957625955585762,
+      "tail_lean_mean_deg": -0.29576259555837553,
+      "tail_lean_span_deg": 4.001798892261377e-13,
+      "final_mass_cm": 3.1581330607408935,
+      "final_sigma3": 0.2905769913222588,
+      "replay_max_state_error": 0.0
+    }
+  },
+  "four_without_ff": {
+    "gains": [
+      -180.73220586364778,
+      283.5326517009044,
+      1342.1690855123163,
+      -731.0470084986829,
+      0.0
+    ],
+    "metrics": {
+      "end_time": 60.0,
+      "completed": true,
+      "peak_lean_deg": 13.634505963523738,
+      "peak_mass_cm": 17.06912102387287,
+      "peak_force_N": 97.19149593335081,
+      "final_lean_deg": -0.11777563045122447,
+      "tail_lean_mean_deg": -0.11777563045103188,
+      "tail_lean_span_deg": 3.859967900865513e-13,
+      "final_mass_cm": 3.2735314215977245,
+      "final_sigma3": 0.2782763612230555
+    }
+  },
+  "five_with_ff": {
+    "gains": [
+      -87.56270469549301,
+      153.8329346662456,
+      1485.1426434814944,
+      -1424.0820336913762,
+      -200.7911471472721
+    ],
+    "metrics": {
+      "end_time": 60.0,
+      "completed": true,
+      "peak_lean_deg": 13.47286339228098,
+      "peak_mass_cm": 16.73405741525737,
+      "peak_force_N": 96.4892990780729,
+      "final_lean_deg": 0.007724129270872394,
+      "tail_lean_mean_deg": 0.007724129270830442,
+      "tail_lean_span_deg": 8.551666319522866e-14,
+      "final_mass_cm": 3.3538675966756153,
+      "final_sigma3": 0.26952241114594017,
+      "replay_max_state_error": 4.5297099404706387e-13
+    }
+  },
+  "five_without_ff": {
+    "gains": [
+      -87.56270469549301,
+      153.8329346662456,
+      1485.1426434814944,
+      -1424.0820336913762,
+      -200.7911471472721
+    ],
+    "metrics": {
+      "end_time": 60.0,
+      "completed": true,
+      "peak_lean_deg": 13.25485984426438,
+      "peak_mass_cm": 16.214908155516817,
+      "peak_force_N": 94.91410452156298,
+      "final_lean_deg": 0.6540240305960127,
+      "tail_lean_mean_deg": 0.6540240305959802,
+      "tail_lean_span_deg": 7.904787935331115e-14,
+      "final_mass_cm": 3.7708601136256847,
+      "final_sigma3": 0.22474250541365468
+    }
+  }
+}

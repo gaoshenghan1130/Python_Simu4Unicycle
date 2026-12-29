@@ -1,0 +1,38 @@
+[
+  {
+    "model": "1",
+    "method": "1",
+    "theta0_deg": "5",
+    "peak_lean_delta_deg": 1.0942358130705543e-12
+  },
+  {
+    "model": "1",
+    "method": "2",
+    "theta0_deg": "5",
+    "peak_lean_delta_deg": 5.743556499737679e-06
+  },
+  {
+    "model": "1",
+    "method": "1",
+    "theta0_deg": "10",
+    "peak_lean_delta_deg": 0.0
+  },
+  {
+    "model": "1",
+    "method": "2",
+    "theta0_deg": "10",
+    "peak_lean_delta_deg": 8.656831460029935e-05
+  },
+  {
+    "model": "2",
+    "method": "1",
+    "theta0_deg": "2",
+    "peak_lean_delta_deg": 9.468242910770641e-05
+  },
+  {
+    "model": "2",
+    "method": "2",
+    "theta0_deg": "2",
+    "peak_lean_delta_deg": 5.7504618860448886e-05
+  }
+]

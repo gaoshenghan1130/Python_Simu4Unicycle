@@ -1,0 +1,11 @@
+repo='/Users/gaoshenghan/Desktop/Matlab_Simu4Unicycle';
+s=load(fullfile(repo,'Report/ME490/Fall_2026/presentation/MATLAB_Figures/Final_Controller/final_controller.mat'));
+q=s.report.cases{1}.runs.forward;
+f=figure('Visible','off','Color','w','Position',[80 80 1350 580]);tiledlayout(1,2,'TileSpacing','compact','Padding','compact');
+nexttile;plot(rad2deg(q.X(:,7)),100*q.X(:,9),'Color',[.50 .06 .25],'LineWidth',2.6);hold on;
+plot(rad2deg(q.X(1,7)),100*q.X(1,9),'ko','MarkerFaceColor','k','MarkerSize',6);
+plot(rad2deg(q.X(end,7)),100*q.X(end,9),'kp','MarkerFaceColor',[1 .68 .1],'MarkerSize',11);
+xlabel('$\theta$ (deg)','Interpreter','latex');ylabel('$r$ (cm)','Interpreter','latex');grid on;legend('Full-model trajectory','Initial state','Terminal state','Location','northwest','FontSize',15);
+nexttile;plot(q.t,q.X(:,3)./cos(q.X(:,7)),'Color',[.50 .06 .25],'LineWidth',2.6);xlabel('Time (s)');ylabel('$\dot\psi$ (rad/s)','Interpreter','latex');grid on;yline(0,':','HandleVisibility','off');
+set(findall(f,'Type','axes'),'FontName','Times New Roman','FontSize',18);
+exportgraphics(f,fullfile(repo,'Report/ME490/Fall_2026/presentation/MATLAB_Figures/story_full_response.png'),'Resolution',180);close(f);

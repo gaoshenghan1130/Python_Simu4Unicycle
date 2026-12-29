@@ -1,0 +1,154 @@
+{
+  "schemaVersion": "presentation-finalization.v1",
+  "finalSha256": "c6707a5e142a78f1b1d57218b4371c871d311f2978de11f8bf3df6a7ec98a148",
+  "byteCount": 10885866,
+  "packageIntegrity": {
+    "chart_count": 0,
+    "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
+    "finding_count": 0,
+    "findings": [],
+    "notes_parts_skipped": 46,
+    "relationship_part_count": 107,
+    "slide_count": 46,
+    "status": "pass",
+    "exitCode": 0,
+    "findingCount": 0,
+    "warnings": []
+  },
+  "presentationLayout": {
+    "finding_count": 0,
+    "findings": [],
+    "font_policy": {
+      "checked_text_script_count": 389,
+      "native_font_rendering_verified": false,
+      "observed_font_families": [
+        "Gill Sans MT"
+      ],
+      "observed_font_use_counts": {
+        "Gill Sans MT": 389
+      },
+      "passed": true,
+      "performed": true
+    },
+    "slide_count": 46,
+    "slide_size_in": [
+      13.3333,
+      7.5
+    ],
+    "warning_count": 2,
+    "warnings": [
+      {
+        "kind": "substantial_text_frame_overlap",
+        "left_object_id": "5",
+        "overlap_height_in": 0.3125,
+        "overlap_width_in": 5.4372,
+        "right_object_id": "8",
+        "slide": 25
+      },
+      {
+        "kind": "object_outside_slide_boundary",
+        "object_id": "8",
+        "object_kind": "sp",
+        "slide": 25
+      }
+    ],
+    "exitCode": 0,
+    "findingCount": 0,
+    "fontPolicy": {
+      "checked_text_script_count": 389,
+      "native_font_rendering_verified": false,
+      "observed_font_families": [
+        "Gill Sans MT"
+      ],
+      "observed_font_use_counts": {
+        "Gill Sans MT": 389
+      },
+      "passed": true,
+      "performed": true
+    }
+  },
+  "fontSelection": {
+    "basis": "reference",
+    "approvedFamilies": [
+      "Gill Sans MT"
+    ],
+    "scriptFonts": {},
+    "referenceSha256": "dbd87490ba3aecee156b8ce795682c833a4faa1a02b0a75f8502fbdc0de25151",
+    "referenceFontsVerifiedInEncodedText": true,
+    "checked_text_script_count": 389,
+    "native_font_rendering_verified": false,
+    "observed_font_families": [
+      "Gill Sans MT"
+    ],
+    "observed_font_use_counts": {
+      "Gill Sans MT": 389
+    },
+    "passed": true,
+    "performed": true
+  },
+  "firstPartyImport": {
+    "performed": true,
+    "passed": true,
+    "slideCount": 46,
+    "sha256": "c6707a5e142a78f1b1d57218b4371c871d311f2978de11f8bf3df6a7ec98a148",
+    "runtimeNodeModules": "/Users/gaoshenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules",
+    "nodeExecutable": "/Users/gaoshenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
+  },
+  "nativeTableArithmetic": {
+    "performed": true,
+    "checked_column_count": 0,
+    "checks": [],
+    "claim_boundary": "Displayed-value arithmetic with rounding tolerance; not source-data verification.",
+    "eligible_table_count": 0,
+    "finding_count": 0,
+    "findings": [],
+    "native_table_count": 1,
+    "passed": true,
+    "schema_version": "presentation-native-table-arithmetic.v1",
+    "skipped_tables": [
+      {
+        "reason": "no_numeric_amounts",
+        "slide": 40,
+        "table": 1
+      }
+    ],
+    "slide_count": 46,
+    "warning_count": 0,
+    "warnings": []
+  },
+  "nativeChartTitles": {
+    "performed": true,
+    "checks": [],
+    "finding_count": 0,
+    "findings": [],
+    "native_chart_count": 0,
+    "native_powerpoint_verified": false,
+    "passed": true,
+    "presentation_sha256": "c6707a5e142a78f1b1d57218b4371c871d311f2978de11f8bf3df6a7ec98a148",
+    "schema_version": "presentation-native-chart-titles.v1",
+    "slide_count": 46,
+    "source_text_emitted": false,
+    "unresolved_linked_title_count": 0
+  },
+  "sourceDerivedPolicyFlags": [
+    "--expected-slide-size-emu",
+    "12192000,6858000",
+    "--validate-heading-fit",
+    "--require-native-table-slide",
+    "40",
+    "--cover-role",
+    "none",
+    "--expected-slide-count",
+    "46",
+    "--approved-font-family",
+    "Gill Sans MT"
+  ],
+  "nativeChartValidation": {
+    "detectedOwnerSlides": [],
+    "detectedChartCount": 0,
+    "targetApplication": "portable",
+    "sourceChartOwnersExplicitlyDeclared": true,
+    "validatorRan": false,
+    "passed": true
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "controller": "Five-gain fixed-target feedback with current-state feedforward",
+  "gains": [
+    -87.56270469549301,
+    153.8329346662456,
+    1485.1426434814944,
+    -1424.0820336913762,
+    -200.7911471472721
+  ],
+  "metrics": {
+    "end": 60.0,
+    "peak_lean_deg": 13.472863392281004,
+    "peak_mass_cm": 16.734057415257396,
+    "peak_force_N": 96.4892990780729,
+    "final_lean_deg": 0.007724129270875166
+  },
+  "optimization_objective": "20s integral[(theta/10deg)^2+((r-re)/0.1m)^2+0.05*(sigma1/0.5)^2+0.05*(rdot/0.1m/s)^2+0.1*(F/60N)^2]+2*last5s_mean[(theta/1deg)^2+((r-re)/0.01m)^2+((sigma3-sigma3e)/0.1)^2]+0.1*(peakF/60N)^2",
+  "gain_order": [
+    "sigma1",
+    "sigmar",
+    "r-re",
+    "theta-theta_e",
+    "sigma3-sigma3e"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "alignment": "LAUNCH BEGIN timestamp from the following numeric packet",
+  "cbf": "not recorded; not annotated",
+  "wheel_radius_m": 0.25275,
+  "plot_window_s": [
+    -2,
+    5
+  ],
+  "trials": [
+    {
+      "file": "/Users/gaoshenghan/Desktop/Matlab_Simu4Unicycle/MATLAB/Full/studies/hardware_feedforward/data/fixedwithoutreset.csv",
+      "label": "Fixed / no reset",
+      "launch_timestamp_s": 27.31234359741211,
+      "median_packet_interval_s": 0.04001045227050781,
+      "theta_at_launch_deg": 0.11401642785630219,
+      "theta_plot_sign": 1.0,
+      "theta_at_launch_plotted_deg": 0.11401642785630219,
+      "rod_at_launch_mm": -0.8205026388168335,
+      "speed_at_launch_mps": 1.0632450739145278,
+      "recorded_events": [
+        {
+          "name": "LAUNCH BEGIN",
+          "timestamp": 27.31234359741211,
+          "source_line": 154
+        }
+      ]
+    },
+    {
+      "file": "/Users/gaoshenghan/Desktop/Matlab_Simu4Unicycle/MATLAB/Full/studies/hardware_feedforward/data/currentFFwithoutreset.csv",
+      "label": "Current FF / no reset",
+      "launch_timestamp_s": 52.45374298095703,
+      "median_packet_interval_s": 0.0400238037109375,
+      "theta_at_launch_deg": -6.7866834263207085,
+      "theta_plot_sign": -1.0,
+      "theta_at_launch_plotted_deg": 6.7866834263207085,
+      "rod_at_launch_mm": -0.6734952330589294,
+      "speed_at_launch_mps": 1.0087524114847182,
+      "recorded_events": [
+        {
+          "name": "LAUNCH BEGIN",
+          "timestamp": 52.45374298095703,
+          "source_line": 258
+        }
+      ]
+    },
+    {
+      "file": "/Users/gaoshenghan/Desktop/Matlab_Simu4Unicycle/MATLAB/Full/studies/hardware_feedforward/data/currentFFwithreset.csv",
+      "label": "Current FF / theta reset",
+      "launch_timestamp_s": 29.188261032104492,
+      "median_packet_interval_s": 0.0400238037109375,
+      "theta_at_launch_deg": 0.1427366529446918,
+      "theta_plot_sign": 1.0,
+      "theta_at_launch_plotted_deg": 0.1427366529446918,
+      "rod_at_launch_mm": -0.7240027189254761,
+      "speed_at_launch_mps": 1.028084758043289,
+      "recorded_events": [
+        {
+          "name": "LAUNCH BEGIN",
+          "timestamp": 29.188261032104492,
+          "source_line": 170
+        }
+      ]
+    }
+  ]
+}

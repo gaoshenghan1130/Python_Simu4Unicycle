@@ -1,0 +1,1 @@
+import sharp from'sharp';await sharp('/Users/gaoshenghan/.codex/generated_images/01a21fe1-ff56-7f93-968a-a3d106e8bef2/exec-7cc7f4e5-ff66-46ec-a6f8-1f1c8c0b3299.png').extract({left:0,top:130,width:1774,height:650}).resize(1600).jpeg({quality:86}).toFile('Report/ME490/Fall_2026/presentation/Prototype_Media/controllable_reduction_crop.jpg');

@@ -25,17 +25,162 @@ For $\gamma=\dot\gamma=0$ and $\dot\phi=V=v/R=\mathrm{const}$,
  +(J_{Py}+J_{Pz}-J_{Px})\sigma_1\sigma_g.
 \end{aligned}
 \end{equation}
-Substitution gives
+It gives
 \begin{equation}
  \bigl(c+m_r r^2-Rm_r r\tan\theta\bigr)\dot\sigma_3
  =Rm_r r\sigma_3\sec^2\theta\,\sigma_1-n_3.
 \end{equation}
-With $A_r=J_{Px}+J_R+J_{W2}-J_{Py}-J_{W1}+m_r r^2$,
+With
 \begin{equation}
- \boxed{\displaystyle
+ \hat c=c-J_{W1}-(J_{Py}+J_{Pz}-J_{Px})
+ =J_R+J_{W2}-J_{W1}+J_{Px}-J_{Py},
+\end{equation}
+\begin{equation}
  \dot\sigma_3=
  \frac{-J_{W1}V\sigma_1-2m_r r\sigma_3\sigma_r
- +\sigma_1\sigma_3\bigl[Rm_r r\tan^2\theta+A_r\tan\theta\bigr]}
- {c+m_r r^2-Rm_r r\tan\theta}.}
+ +\sigma_1\sigma_3\bigl[Rm_r r\tan^2\theta+(\hat c+m_r r^2)\tan\theta\bigr]}
+ {c+m_r r^2-Rm_r r\tan\theta}.
  \label{eq:nonlinear-sigma3-reduced}
 \end{equation}
+Substituting $\sigma_r=\dot r-R\sigma_1$ gives
+\begin{equation}
+ \dot\sigma_3=
+ \frac{-J_{W1}V\sigma_1-2m_r r\sigma_3\dot r
+ +\sigma_1\sigma_3\bigl[Rm_r r(1+\sec^2\theta)+(\hat c+m_r r^2)\tan\theta\bigr]}
+ {c+m_r r^2-Rm_r r\tan\theta}.
+ \label{eq:nonlinear-sigma3-physical-rod-rate}
+\end{equation}
+Multiplying by the denominator and $\cos\theta$, with $\sigma_1=\dot\theta$,
+\begin{equation}
+\begin{aligned}
+ &\big[(c+m_r r^2)\cos\theta-Rm_r r\sin\theta\big]\dot\sigma_3
+ +J_{W1}V\cos\theta\,\dot\theta+2m_r r\sigma_3\cos\theta\,\dot r\\
+ &\quad-\dot\theta\sigma_3
+ \big[Rm_r r(1+\sec^2\theta)\cos\theta+(\hat c+m_r r^2)\sin\theta\big]=0.
+\end{aligned}
+\end{equation}
+Define
+\begin{equation}
+ \boxed{H_P=\sigma_3\big[(c+m_r r^2)\cos\theta-Rm_r r\sin\theta\big]
+ +J_{W1}V\sin\theta.}
+ \label{eq:invariant-product-expression}
+\end{equation}
+Then
+\begin{equation}
+ \dot H_P=\sigma_3\big[(Rm_r r\sec\theta+(\hat c-c)\sin\theta)\dot\theta
+ -Rm_r\sin\theta\,\dot r\big].
+ \label{eq:invariant-product-residual}
+\end{equation}
+If the accumulated right-hand side is small, $H_P$ is approximately constant.
+The absence of direct yaw torque alone does not establish exact conservation.
+At the linear level,
+\begin{equation}
+ I_L=\sigma_3+\kappa\theta=\mathrm{const},\qquad
+ \kappa=\frac{J_{W1}V}{c}.
+\end{equation}
+
+\subsection{Alternative approximate invariants}
+Assume
+\begin{equation}
+ \gamma=\dot\gamma=0,\qquad \dot\phi=V_0=\mathrm{const},\qquad
+ v_0=RV_0,\qquad \kappa=J_{W1}V_0/c.
+\end{equation}
+Here $V=V_0$ in the following reduced-model identities.
+
+\paragraph{$\sigma_3$ form ($I_\sigma$).}
+\begin{equation}
+\begin{aligned}
+ &\frac{d}{dt}\left\{
+ \frac{\sigma_3}{c}\big[(c+m_r r^2)\cos\theta-Rm_r r\sin\theta\big]
+ +\kappa\sin\theta\right\}\\
+ &\qquad=\frac{\sigma_3}{c}
+ \big[Rm_r r\sec\theta+(\hat c-c)\sin\theta\big]\dot\theta
+ -\frac{Rm_r}{c}\sigma_3\sin\theta\,\dot r.
+\end{aligned}
+\end{equation}
+
+\paragraph{$\theta$ form ($I_\theta$).}
+\begin{equation}
+\begin{aligned}
+ \mathcal D(\theta,r)&=c+m_r r^2-Rm_r r\tan\theta,\\
+ p(\theta,r)&=\frac{Rm_r r(1+\sec^2\theta)
+ +(\hat c+m_r r^2)\tan\theta}{\mathcal D(\theta,r)},\\
+ q(\theta,r)&=\frac{J_{W1}V_0}{\mathcal D(\theta,r)},\\
+ \mu(\theta,r)&=\exp\!\left[-\int_0^\theta p(u,r)\,du\right].
+\end{aligned}
+\end{equation}
+\begin{equation}
+ I_\theta=\mu(\theta,r)\sigma_3
+ +\int_0^\theta\mu(u,r)q(u,r)\,du.
+\end{equation}
+\begin{equation}
+ \boxed{\frac{d I_\theta}{dt}=
+ \left[\sigma_3\frac{\partial\mu}{\partial r}(\theta,r)
+ +\int_0^\theta\frac{\partial}{\partial r}
+ \big[\mu(u,r)q(u,r)\big]\,du
+ -\frac{2m_r r\sigma_3\mu(\theta,r)}{\mathcal D(\theta,r)}\right]\dot r.}
+\end{equation}
+
+\paragraph{$r$ form ($I_r$).}
+\begin{equation}
+\begin{aligned}
+ &\frac{d}{dt}\left\{
+ \frac{\sigma_3}{c}(c+m_r r^2)\cos\theta+\kappa\sin\theta\right\}\\
+ &\qquad=\frac{\sigma_3}{c}
+ \big[Rm_r r(\sec\theta+\cos\theta)+(\hat c-c)\sin\theta\big]\dot\theta
+ +\frac{Rm_r r}{c}\sin\theta\,\dot\sigma_3.
+\end{aligned}
+\end{equation}
+
+\paragraph{Constant linear combination.}
+\begin{equation}
+ I=w_\sigma I_\sigma+w_\theta I_\theta+w_r I_r,
+ \qquad w_\sigma+w_\theta+w_r=1.
+\end{equation}
+\begin{equation}
+\begin{aligned}
+ I={}&\frac{\sigma_3}{c}\Big[(c+m_r r^2)\cos\theta
+ -(1-w_r)Rm_r r\sin\theta\\
+ &\qquad-w_\theta\theta\big(Rm_r r\sec\theta+(\hat c-c)\sin\theta\big)\Big]
+ +\kappa\sin\theta,
+\end{aligned}
+\end{equation}
+\begin{equation}
+\begin{aligned}
+ \dot I={}&\frac{\sigma_3}{c}
+ \big[Rm_r r(\sec\theta+w_r\cos\theta)+(\hat c-c)\sin\theta\big]\dot\theta\\
+ &+\frac{Rm_r}{c}\sin\theta
+ \big[w_r r\dot\sigma_3-(1-w_r)\sigma_3\dot r\big]\\
+ &-\frac{w_\theta}{c}\bigg\{
+ \sigma_3\big[Rm_r r\sec\theta+(\hat c-c)\sin\theta\big]\dot\theta\\
+ &\qquad+\theta\big[Rm_r r\sec\theta+(\hat c-c)\sin\theta\big]\dot\sigma_3\\
+ &\qquad+\theta\sigma_3
+ \big[Rm_r r\sec\theta\tan\theta+(\hat c-c)\cos\theta\big]\dot\theta
+ +\theta Rm_r\sigma_3\sec\theta\,\dot r\bigg\}.
+\end{aligned}
+\end{equation}
+\begin{equation}
+\begin{array}{c|ccc}
+ &w_\sigma&w_\theta&w_r\\\hline
+ \text{Midpoint}&1/2&0&1/2\\
+ \text{Common fit}&0.208703702&0.180196801&0.611099498
+\end{array}
+\end{equation}
+The common fit minimizes first-$4$-s RMS drift jointly for the
+$4.1^\circ$ and $4.2^\circ$ initial conditions.
+
+\paragraph{Full-model evaluation and speed.}
+\begin{equation}
+ V_{\rm actual}(t)=\dot\phi(t)=\sigma_2(t)-\sigma_3(t)\tan\theta(t),
+ \qquad v_{\rm actual}(t)=RV_{\rm actual}(t).
+\end{equation}
+The candidate uses the fixed nominal $V_0$; $V_{\rm actual}(t)$ is plotted
+separately. Full-model residuals are evaluated as $\nabla I\cdot f_{\rm full}$,
+not by assuming the reduced-model identities remain exact.
+\begin{equation}
+ e_I(t)=I(x(t);V_0)-I(x(0);V_0),\qquad
+ R_I(t)=\nabla_x I(x(t);V_0)\cdot f_{\rm full}(x(t)).
+\end{equation}
+\begin{verbatim}
+run('MATLAB/Full/studies/run_invariant_comparison.m')
+\end{verbatim}

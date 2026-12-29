@@ -1,0 +1,3 @@
+method,completed,recovered,peak_lean_deg,peak_rod_cm,peak_force_N,final_lean_deg,final_yaw_rad_s
+Pure LQR (min-overshoot tune),1,1,4.57619673659737,5.31711558224493,27.5,-0.0387862879763964,0.106115046689069
+Original equilibrium controller,1,1,5.94693816947287,6.90606434995555,13.598121515854,-1.00613042607513e-07,0.103316406363755

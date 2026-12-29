@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "presentation-finalization.v1",
+  "finalSha256": "f48649cfeb020a72cc64fecf87d7f70ae61969fdf57a860a47d34f061a66101f",
+  "byteCount": 5456768,
+  "packageIntegrity": {
+    "chart_count": 0,
+    "claim_boundary": "Structural package checks only; no slide text, notes, formulas, chart values, or native PowerPoint execution were inspected.",
+    "finding_count": 0,
+    "findings": [],
+    "notes_parts_skipped": 17,
+    "relationship_part_count": 49,
+    "slide_count": 17,
+    "status": "pass",
+    "exitCode": 0,
+    "findingCount": 0,
+    "warnings": []
+  },
+  "presentationLayout": {
+    "finding_count": 0,
+    "findings": [],
+    "font_policy": {
+      "checked_text_script_count": 106,
+      "native_font_rendering_verified": false,
+      "observed_font_families": [
+        "Gill Sans MT"
+      ],
+      "observed_font_use_counts": {
+        "Gill Sans MT": 106
+      },
+      "passed": true,
+      "performed": true
+    },
+    "slide_count": 17,
+    "slide_size_in": [
+      13.3333,
+      7.5
+    ],
+    "warning_count": 2,
+    "warnings": [
+      {
+        "connector_id": "13",
+        "connector_z": 14,
+        "kind": "connector_over_text",
+        "slide": 15,
+        "text_object_id": "11",
+        "text_z": 12
+      },
+      {
+        "connector_id": "14",
+        "connector_z": 15,
+        "kind": "connector_over_text",
+        "slide": 15,
+        "text_object_id": "12",
+        "text_z": 13
+      }
+    ],
+    "exitCode": 0,
+    "findingCount": 0,
+    "fontPolicy": {
+      "checked_text_script_count": 106,
+      "native_font_rendering_verified": false,
+      "observed_font_families": [
+        "Gill Sans MT"
+      ],
+      "observed_font_use_counts": {
+        "Gill Sans MT": 106
+      },
+      "passed": true,
+      "performed": true
+    }
+  },
+  "fontSelection": {
+    "basis": "reference",
+    "approvedFamilies": [
+      "Gill Sans MT"
+    ],
+    "scriptFonts": {},
+    "referenceSha256": "04c84f3de823022d6e31b29212977a1519f902a8afdd515e244456a2f0a12a6f",
+    "referenceFontsVerifiedInEncodedText": true,
+    "checked_text_script_count": 106,
+    "native_font_rendering_verified": false,
+    "observed_font_families": [
+      "Gill Sans MT"
+    ],
+    "observed_font_use_counts": {
+      "Gill Sans MT": 106
+    },
+    "passed": true,
+    "performed": true
+  },
+  "firstPartyImport": {
+    "performed": true,
+    "passed": true,
+    "slideCount": 17,
+    "sha256": "f48649cfeb020a72cc64fecf87d7f70ae61969fdf57a860a47d34f061a66101f",
+    "runtimeNodeModules": "/Users/gaoshenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules",
+    "nodeExecutable": "/Users/gaoshenghan/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
+  },
+  "nativeTableArithmetic": {
+    "performed": true,
+    "checked_column_count": 0,
+    "checks": [],
+    "claim_boundary": "Displayed-value arithmetic with rounding tolerance; not source-data verification.",
+    "eligible_table_count": 0,
+    "finding_count": 0,
+    "findings": [],
+    "native_table_count": 0,
+    "passed": true,
+    "schema_version": "presentation-native-table-arithmetic.v1",
+    "skipped_tables": [],
+    "slide_count": 17,
+    "warning_count": 0,
+    "warnings": []
+  },
+  "nativeChartTitles": {
+    "performed": true,
+    "checks": [],
+    "finding_count": 0,
+    "findings": [],
+    "native_chart_count": 0,
+    "native_powerpoint_verified": false,
+    "passed": true,
+    "presentation_sha256": "f48649cfeb020a72cc64fecf87d7f70ae61969fdf57a860a47d34f061a66101f",
+    "schema_version": "presentation-native-chart-titles.v1",
+    "slide_count": 17,
+    "source_text_emitted": false,
+    "unresolved_linked_title_count": 0
+  },
+  "sourceDerivedPolicyFlags": [
+    "--expected-slide-size-emu",
+    "12192000,6858000",
+    "--validate-heading-fit",
+    "--cover-role",
+    "none",
+    "--expected-slide-count",
+    "17",
+    "--approved-font-family",
+    "Gill Sans MT"
+  ],
+  "nativeChartValidation": {
+    "detectedOwnerSlides": [],
+    "detectedChartCount": 0,
+    "targetApplication": "portable",
+    "sourceChartOwnersExplicitlyDeclared": true,
+    "validatorRan": false,
+    "passed": true
+  }
+}
