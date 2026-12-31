@@ -1,6 +1,7 @@
 \documentclass{bmd2027a}
 \usepackage{wrapfig}
 \pagenumbering{roman}
+
 % Compact subsection headings and captions inside wrapped figures.
 \makeatletter
 \renewcommand\subsection{\@startsection{subsection}{2}{\z@}
@@ -11,153 +12,267 @@
  \caption{#1}%
 }
 \makeatother
+
 \begin{document}
-\title{Equilibrium Feedforward for Linearized Lateral Control of a Moving-Mass Robotic Unicycle}
-% Working author list; coauthors and order to be agreed before submission.
-\addauthor{AAAA}{1,*}
-\authorfooter{AAAA.}
-\addaffiliation{1}{Department of Mechanical Engineering, University of Michigan, Ann Arbor}{xxx@umich.edu}
+
+
+\title{Balancing and Steering a Moving-Mass Robotic Unicycle}
+
+
+\addauthor{Shenghan Gao}{1}
+\addauthor{M\'at\'e B. Vizi}{2}
+\addauthor{D\'enes Tak\'acs}{2,3}
+\addauthor{G\'abor St\'ep\'an}{2,3}
+\addauthor{G\'abor Orosz}{1,4,5,*}
+
+
+\authorfooter{Gao, S., Vizi, M. B., Tak\'acs, D., St\'ep\'an, G. \& Orosz, G.}
+
+
+\addaffiliation{1}{Department of Mechanical Engineering, University of Michigan, Ann Arbor, MI 48109, USA}{}
+\addaffiliation{2}{Department of Applied Mechanics, Budapest University of Technology and Economics, Budapest, H-1111, Hungary}{}
+\addaffiliation{2}{HUN-REN–BME Dynamics of Machines Research Group, Budapest, H-1111, Hungary}{}
+\addaffiliation{4}{Department of Civil and Environmental Engineering, University of Michigan, Ann Arbor, MI 48109, USA}{}
+\addaffiliation{5}{University of Michigan Transportation Research Institute, Ann Arbor, MI 48109, USA}{}
+
+
 \doi{XXXXXX/XXXXXX}
 \year{2027}
+
+
 \maketitle
+
+
 \setlength{\parskip}{0.7ex}
 \setlength{\intextsep}{5pt}
 \setlength{\columnsep}{12pt}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section*{Abstract:}
-\subsection*{Motivation and model}
-\begin{wrapfigure}{r}{0.44\textwidth}
- \centering\vspace{-6pt}
- \begin{minipage}[c]{0.49\linewidth}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+The dynamics and control of an autonomous unicycle is studied  when a moving mass is utilized to balance and steer vehicle. 
+The equations of motion are obtained using the Appellian approach that handle the nonholonomic dynamics of rolling.
+At the linear level the lateral and longitudinal dynamics at are decoupled.
+The lateral controller is designed by exploiting the equlibrium manifold and a manifold corresponding to a conserved quantity in the system. 
+The results pave the way for agile maneuvering of robotic unicycles.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Motivation and model}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{wrapfigure}{r}{0.33\textwidth}
   \centering
-  \includegraphics[width=\linewidth,trim=350bp 80bp 0bp 120bp,clip]{figures/prototype_ground.jpg}\\
-  {\footnotesize (a) Prototype}
- \end{minipage}\hfill
- \begin{minipage}[c]{0.47\linewidth}
-  \centering
-  \includegraphics[width=\linewidth]{figures/unicycle_notation.png}\\
-  {\footnotesize (b) Model}
- \end{minipage}
- \wrapcaption{Platform and model. Lean $\vartheta$ in the schematic is denoted $\theta$ here.}
- \label{fig:notation}\vspace{-6pt}
+  \vspace{-5mm}
+  \includegraphics[width=\linewidth,trim=350bp 80bp 0bp 120bp,clip]{figures/prototype_ground.jpg}
+  \\
+  \includegraphics[width=\linewidth]{figures/unicycle_notation.png}
+  \wrapcaption{Experimental platform and mechanical model of the unicycle.}
+ \label{fig:notation}
 \end{wrapfigure}
-Robotic unicycles provide a compact platform for studying underactuation, nonholonomic dynamics, and coupled balance and steering. Our prototype (Figure~\ref{fig:notation}) uses a laterally moving mass, actuated by force $F$, and a driven wheel, actuated by torque $M$. Building on unicycle modeling \citep{Vizi2026}, we investigate how equilibrium geometry and an invariant of the linearized dynamics guide lateral feedback control.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Robotic unicycles provide a compact platform for studying underactuation, nonholonomic dynamics, and coupled balance and steering. Our prototype (Figure~\ref{fig:notation}) uses a laterally moving mass, actuated by force $F$, and a driven wheel, actuated by torque $M$. Building on unicycle modeling \citep{cao2024autonomous,vizi2025steering,vizi2027modeling}, we investigate how equilibrium geometry and an invariant of the linearized dynamics guide lateral feedback control.
 
 The equations of motion are written in the general form
 \begin{equation}\label{eq:general}
- \mathcal M(q)\dot\sigma+\mathcal C(q,\sigma)=\Pi(q,u),
+ \mathbf{M}(\mathbf{q})\dot{\boldsymbol{\sigma}} + \mathbf{f}(\mathbf{q},\boldsymbol{\sigma})=\boldsymbol{\Pi}(\mathbf{q},\mathbf{u}),
 \end{equation}
-where $q=(x_G,y_G,\psi,\theta,\phi,r,\gamma)^T$ and $u=(F,M)^T$. Here $(x_G,y_G)$ are planar position coordinates, $\psi$ is heading, $\theta$ is lean, $\phi$ is wheel rotation, $r$ is moving-mass displacement, and $\gamma$ is body pitch. The pseudo-velocities are
+where ${\mathbf{q} = [\theta,\phi,\psi,r,\gamma,x_\mathrm{G},y_\mathrm{G}]^\top}$ and ${\mathbf{u} = [F, M]^T}$. Here $(x_\mathrm{G},y_\mathrm{G})$ are planar position coordinates, $\psi$ is heading, $\theta$ is lean, $\phi$ is wheel rotation, $r$ is moving-mass displacement, and $\gamma$ is body pitch. The pseudo-velocities are
 \begin{equation}\label{eq:pseudovelocities}
- \sigma=(\sigma_1,\sigma_2,\sigma_3,\sigma_r,\sigma_\gamma)^T
- =\big(\dot\theta,\dot\phi+\dot\psi\sin\theta,
+ \boldsymbol{\sigma}=[\sigma_\theta,\sigma_\phi,\sigma_\psi,\sigma_r,\sigma_\gamma]^\top
+ =[\dot\theta,\dot\phi+\dot\psi\sin\theta,
  \dot\psi\cos\theta,\dot r-R\dot\theta,
- \dot\gamma+\dot\psi\sin\theta\big)^T,
+ \dot\gamma+\dot\psi\sin\theta]^\top,
 \end{equation}
 with wheel radius $R$; the rolling constraints determine the planar velocities.
 
-For small angular and mass-displacement perturbations about upright straight rolling with $\dot\phi=\omega$ and forward speed $R\omega$, the linearized equations separate into lateral and longitudinal blocks:
+For small angular and mass-displacement perturbations about upright straight rolling with $\dot\phi=\omega$ and forward speed $R \omega$, the linearized equations separate into lateral and longitudinal blocks:
 \begin{equation}\label{eq:blocks}
- \begin{pmatrix}\dot x_{\mathrm{lat}}\\\dot x_{\mathrm{lon}}\end{pmatrix}
- =\begin{pmatrix}A_{\mathrm{lat}}&0\\0&A_{\mathrm{lon}}\end{pmatrix}
- \begin{pmatrix}x_{\mathrm{lat}}\\x_{\mathrm{lon}}\end{pmatrix}
- +\begin{pmatrix}B_{\mathrm{lat}}&0\\0&B_{\mathrm{lon}}\end{pmatrix}
- \begin{pmatrix}F\\\delta M\end{pmatrix},
+ \begin{bmatrix}
+ \dot{\mathbf{x}}_{\mathrm{lat}} \\
+ \dot{\mathbf{x}}_{\mathrm{lon}}
+ \end{bmatrix}
+ =\begin{bmatrix}
+ A_{\mathrm{lat}} & 0 \\
+ 0 & A_{\mathrm{lon}}
+ \end{bmatrix}
+ \begin{bmatrix}
+ \mathbf{x}_{\mathrm{lat}} \\
+ \mathbf{x}_{\mathrm{lon}}
+ \end{bmatrix}
+ +\begin{bmatrix}
+ \mathbf{B}_{\mathrm{lat}} & 0 \\
+ 0 & \mathbf{B}_{\mathrm{lon}}
+ \end{bmatrix}
+ \begin{bmatrix}
+ F \\
+ M
+ \end{bmatrix},
 \end{equation}
-where $x_{\mathrm{lat}}=(\sigma_1,\sigma_r,\theta,r,\sigma_3,\psi,y_G)^T$ and
-$x_{\mathrm{lon}}=(\sigma_2-\omega,\sigma_\gamma,\gamma,\phi-\omega t,x_G-R\omega t)^T$.
+where ${\mathbf{x}_{\mathrm{lat}}=[\sigma_\theta,\sigma_r,\sigma_\psi,\theta,r,\psi,y_\mathrm{G}]^\top}$ and
+${\mathbf{x}_{\mathrm{lon}}=[\sigma_\phi-\omega,\sigma_\gamma,\phi-\omega t,\gamma,x_\mathrm{G}-R \omega t]^\top}$.
 We focus on lateral balance and omit the heading and position coordinates, which will not feed back into the remaining lateral equations. With no damping assumption, this gives
 \begin{equation}\label{eq:model}
- \dot x=Ax+BF,\qquad x=(\sigma_1,\sigma_r,\theta,r,\sigma_3)^T,\qquad
- A=\begin{pmatrix}
- 0&0&a&b&c(\omega)\\
- 0&0&-g&0&-R\omega\\
- 1&0&0&0&0\\
- R&1&0&0&0\\
- -\kappa(\omega)&0&0&0&0
- \end{pmatrix},\qquad B=\begin{pmatrix}d\\e\\0\\0\\0\end{pmatrix}.
+ \dot{\mathbf{x}}=\mathbf{A}\mathbf{x} + \mathbf{B} F,\qquad \mathbf{x}=
+ \begin{bmatrix}
+ \sigma_\theta \\ 
+ \sigma_r \\ 
+ \sigma_\psi \\ 
+ \theta \\ 
+ r
+ \end{bmatrix}
+ \qquad
+ \mathbf{A}=
+ \begin{bmatrix}
+ 0 & 0 & a \omega  & b & c \\
+ 0 & 0 & -R \omega & -g & 0 \\
+  -\kappa\,\omega & 0 & 0 & 0 & 0 \\
+ 1 & 0 & 0 & 0 & 0 \\
+ R & 1 & 0 & 0 & 0 
+ \end{bmatrix},
+ \qquad 
+ \mathbf{B}=
+ \begin{bmatrix}
+ d \\
+ 1/m_\mathrm{r} \\
+ 0 \\
+ 0 \\
+ 0
+ \end{bmatrix}.
 \end{equation}
 The coefficients are
 \begin{equation}\label{eq:coefficients}
  \begin{gathered}
- \Delta=J_{Px}+J_R+J_{W2}+m_p(R+h)^2+m_wR^2,\\[3pt]
- a=\frac{g\big[R(m_p+m_w)+hm_p\big]}{\Delta},\qquad
- b=-\frac{gm_r}{\Delta},\qquad
- c(\omega)=\frac{\omega\big[J_{W1}+R^2(m_p+m_w)+Rhm_p\big]}{\Delta},\\[3pt]
- d=\frac{R}{\Delta},\qquad e=\frac{1}{m_r},\qquad
- \kappa(\omega)=\frac{J_{W1}\omega}{J_{Pz}+J_R+J_{W2}}.
+ a=\frac{J_\mathrm{w1} + (m +m_\mathrm{w})R^2 + m R h }{\Delta}, \quad
+ b=\frac{m g (R+h) + m_\mathrm{w} g R }{\Delta}, \quad
+ c=-\frac{m_\mathrm{r}g}{\Delta}, \quad
+ d=\frac{R}{\Delta}, \quad 
+ \kappa=\frac{J_\mathrm{w1}}{J_z+J_\mathrm{r}+J_\mathrm{w2}}
+ \\
+ \Delta=J_x+J_\mathrm{r}+J_\mathrm{w2}+m (R+h)^2+m_\mathrm{w}R^2 .
  \end{gathered}
 \end{equation}
-Here $m_p,m_w,m_r$ are the body, wheel, and moving masses; $h$ is the body center-of-mass offset; and $g$ is gravitational acceleration. The body roll and yaw inertias are $J_{Px}$ and $J_{Pz}$, the wheel axial and diametral inertias are $J_{W1}$ and $J_{W2}$, and $J_R$ is the moving-mass assembly inertia.
+Here $m ,m_\mathrm{w},m_\mathrm{r}$ are the body, wheel, and moving masses; $h$ is the body center-of-mass offset; and $g$ is gravitational acceleration. The body roll and yaw inertias are $J_x$ and $J_z$, the wheel axial and diametral inertias are $J_\mathrm{w1}$ and $J_\mathrm{w2}$, and $J_\mathrm{r}$ is the moving-mass assembly inertia.
 
-\subsection*{Equilibrium manifold and feedforward}
-At equilibrium, $\sigma_{1,e}=\sigma_{r,e}=0$ and the two dynamic balance equations reduce to
+Numerical values are listed in Table~\ref{tab:parameters}.
+
+\begin{table}[htbp]
+ \centering
+ \small
+ \tabcaption{Numerical model parameters and nominal operating point.}
+ \label{tab:parameters}
+ \begin{tabular}{@{}llrl@{}}
+ \toprule
+ Parameter & Description & Value & Unit \\
+ \midrule
+ $m $ & Body mass & 2.799 & $\mathrm{kg}$ \\
+ $m_\mathrm{w}$ & Wheel mass & 2.436 & $\mathrm{kg}$ \\
+ $m_\mathrm{r}$ & Moving mass & 2.3 & $\mathrm{kg}$ \\
+ $R$ & Wheel radius & 0.253 & $\mathrm{m}$ \\
+ $h$ & Body center-of-mass offset & 0.025 & $\mathrm{m}$ \\
+ $J_x$ & Body roll inertia & 0.0129 & $\mathrm{kg\,m^2}$ \\
+ $J_y$ & Body pitch inertia & 0.0209 & $\mathrm{kg\,m^2}$ \\
+ $J_z$ & Body yaw inertia & 0.0112 & $\mathrm{kg\,m^2}$ \\
+ $J_\mathrm{w1}$ & Wheel axial inertia & 0.0910 & $\mathrm{kg\,m^2}$ \\
+ $J_\mathrm{w2}$ & Wheel diametral inertia & 0.0459 & $\mathrm{kg\,m^2}$ \\
+ $J_\mathrm{r}$ & Moving-mass assembly inertia & 0.0518 & $\mathrm{kg\,m^2}$ \\
+ $g$ & Gravitational acceleration & 9.81 & $\mathrm{m\,s^{-2}}$ \\
+ $R \omega$ & Nominal forward speed & 1.2 & $\mathrm{m\,s^{-1}}$ \\
+ $\omega$ & Nominal wheel angular speed & 4.7431 & $\mathrm{rad\,s^{-1}}$ \\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Equilibrium manifold and feedforward}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+At equilibrium, $\sigma_{\theta,\mathrm{e}}=\sigma_{r,\mathrm{e}}=0$ and the two dynamic balance equations reduce to
 \begin{equation}\label{eq:balance}
- a\theta_e+br_e+c\sigma_{3,e}+dF_e=0,\qquad
- -g\theta_e-R\omega\sigma_{3,e}+eF_e=0.
+ a\omega\sigma_{\psi,\mathrm{e}} + b\theta_\mathrm{e} + cr_\mathrm{e} + dF_\mathrm{e} = 0,\qquad
+ - R \omega\sigma_{\psi,\mathrm{e}} - g\theta_\mathrm{e} + F_\mathrm{e}/m_\mathrm{r} = 0.
 \end{equation}
-Eliminating $F_e$ yields the equilibrium manifold
+Eliminating $F_\mathrm{e}$ yields the equilibrium manifold
 \begin{equation}\label{eq:equilibrium}
- \mathcal E:\quad r_e(\theta_e,\sigma_{3,e})=\alpha\theta_e+\beta\sigma_{3,e},\qquad
- \alpha=-\frac{a+dg/e}{b},\qquad
- \beta=-\frac{c+dR\omega/e}{b}.
+r_\mathrm{e} = \alpha \sigma_{\psi,\mathrm{e}} + \beta \theta_\mathrm{e}, \qquad \alpha = -\frac{a + m_\mathrm{r} R d}{c},
+\quad \beta = -\frac{b + m_\mathrm{r} g d}{c},
+%\big(a + m_\mathrm{r} R d\big) \omega \sigma_{\psi,\mathrm{e}}  + \big(b + m_\mathrm{r} g d\big) \theta_\mathrm{e} + c r_\mathrm{e} = 0 ,
 \end{equation}
-It is a plane in $(\theta,r,\sigma_3)$, with zero rate states in the full five-dimensional space. The second balance equation motivates the current-state feedforward force
+It is a plane in $(\theta,r,\sigma_\psi)$, with zero rate states in the full five-dimensional space. The second balance equation motivates the current-state feedforward force
 \begin{equation}\label{eq:ff}
- F_{\mathrm{ff}}=\frac{g\theta+R\omega\sigma_3}{e}
- =m_r(g\theta+R\omega\sigma_3).
+ F_{\mathrm{ff}} = m_\mathrm{r}R \omega \sigma_\psi + m_\mathrm{r}g\theta.
 \end{equation}
 This force cancels $\dot\sigma_r$ in the linear model and equals the equilibrium force on $\mathcal E$.
 
-\subsection*{Invariant manifold and compatible target}
-The left nullvector $w=(0,0,\kappa,0,1)^T$ satisfies both $w^TA=0$ and $w^TB=0$. Consequently every controlled linear trajectory remains on the invariant affine subspace
-\begin{equation}\label{eq:invariant}
- \mathcal I_{C_0}:\quad w^Tx=\kappa\theta+\sigma_3=C_0,
- \qquad C_0=\kappa\theta(0)+\sigma_3(0).
-\end{equation}
-In the three coordinates $(\theta,r,\sigma_3)$ this is a plane. Its intersection with $\mathcal E$ is the line
-\begin{equation}\label{eq:intersection}
- \sigma_{3,e}=C_0-\kappa\theta_e,\qquad
- r_e=(\alpha-\beta\kappa)\theta_e+\beta C_0.
-\end{equation}
-Prescribing the target lean therefore selects a compatible equilibrium. For upright recovery, $\theta_e=0$ gives
-\begin{equation}\label{eq:target}
- x_e=(0,0,0,\beta C_0,C_0)^T,\qquad
- F_e=m_rR\omega C_0.
-\end{equation}
-Thus upright balance generally involves steady turning and a displaced mass.
 
-\subsection*{Feedback and state-space geometry}
-The target $(\theta_e,r_e,\sigma_{3,e})$ is computed from \eqref{eq:intersection} and held fixed. We combine the current-state feedforward with feedback about this target:
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Invariant manifold and compatible target}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+The vector ${\mathbf{w}=[0,0,1,\kappa\omega,0]^]top}$ satisfies both ${\mathbf{w}^\top \mathbf{A}=\mathbf{0}}$ and ${\mathbf{w}^\top\mathbf{B}=0}$. Consequently every controlled linear trajectory remains on the invariant affine subspace
+\begin{equation}\label{eq:invariant}
+ \mathcal I_{C_0}:\quad \mathbf{w}^\top \mathbf{x}=\sigma_\psi +\kappa\omega\theta = C_0,
+\end{equation}
+where ${ C_0=\sigma_\psi(0) + \kappa\omega\theta(0)}$
+In the three coordinates $(\theta,r,\sigma_\psi)$ this is a plane. Its intersection with $\mathcal E$ is the line
+\begin{equation}\label{eq:intersection}
+ \sigma_{\psi,\mathrm{e}}=C_0-\kappa\omega\theta_\mathrm{e},\qquad
+ r_\mathrm{e}=(\beta - \alpha\kappa\omega)\theta_\mathrm{e} + \alpha C_0.
+\end{equation}
+Prescribing the target lean, e.g., $\theta_\mathrm{e}=0$, therefore selects a compatible equilibrium. 
+% For upright recovery, $\theta_\mathrm{e}=0$ gives
+% \begin{equation}\label{eq:target}
+%  \mathbf{x}_\mathrm{e}=(0,0,0,\beta C_0,C_0)^T,\qquad
+%  F_\mathrm{e}=m_\mathrm{r}R \omega C_0.
+% \end{equation}
+% Thus upright balance generally involves steady turning and a displaced mass.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Feedback and state-space geometry}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+The target $(\theta_\mathrm{e},r_\mathrm{e},\sigma_{\psi,\mathrm{e}})$ is computed from \eqref{eq:intersection} and held fixed. We combine the current-state feedforward with feedback about this target:
 \begin{equation}\label{eq:controller}
- F=F_{\mathrm{ff}}-\ell_1\sigma_1-\ell_2\sigma_r
- -\ell_3(r-r_e)-\ell_4(\theta-\theta_e)-\ell_5(\sigma_3-\sigma_{3,e}).
+ F=F_{\mathrm{ff}}
+ -\ell_1\sigma_\theta
+ -\ell_2\sigma_r
+ -\ell_3(\sigma_\psi-\sigma_{\psi,\mathrm{e}})
+ -\ell_4(\theta-\theta_\mathrm{e})
+ -\ell_5(r-r_\mathrm{e}) .
 \end{equation}
 The five gains are tuned on the nonlinear model to reduce recovery errors and control effort, with stability required for the four dynamic modes within the compatible invariant subspace. The fixed references give an affine full-state feedback law.
 
-Writing $F_{\mathrm{ff}}=fx$, the feedforward-shaped matrix $A_{\mathrm{ff}}=A+Bf$ has a zero-eigenvalue right eigenvector
+Writing $F_{\mathrm{ff}}=\mathbf{f}^\top\mathbf{x}$, the feedforward-shaped matrix $\mathbf{A}_{\mathrm{ff}}=\mathbf{A}+\mathbf{B}\mathbf{f}^\top$ has a zero-eigenvalue right eigenvector
 \begin{equation}\label{eq:tangent}
- v_{\cap}=(0,0,1,\alpha-\beta\kappa,-\kappa)^T,\qquad
- A_{\mathrm{ff}}v_{\cap}=0,\qquad w^Tv_{\cap}=0.
+ \mathbf{v}_{\cap}=[0,0,-\kappa\omega,1,\beta-\alpha\kappa\omega]^\top,\qquad
+ \mathbf{A}_{\mathrm{ff}}\mathbf{v}_{\cap}=0,\qquad \mathbf{w}^\top\mathbf{v}_{\cap}=0.
 \end{equation}
 This vector is tangent to $\mathcal E\cap\mathcal I_{C_0}$ before the target lean is fixed. The feedback gains stabilize the dynamics within the initial invariant plane about the selected equilibrium.
 
-\clearpage
 
-\subsection*{Simulation results}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Simulation results}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{figure}[htbp]
  \centering
  \includegraphics[width=0.96\linewidth]{figures/lateral_state_projections.pdf}
- \caption{Nonlinear recovery trajectories under five-gain fixed-target feedback with equilibrium feedforward (solid) in $(\theta,r)$ and $(\theta,\sigma_3)$. Dash-dot: projected intersection $\mathcal E\cap\mathcal I_{C_0}$ of the linear design model. Circle: initial state; square: terminal state.}
+ \caption{Nonlinear recovery trajectories under five-gain fixed-target feedback with equilibrium feedforward (solid) in $(\theta,r)$ and $(\theta,\sigma_\psi)$. Dash-dot: projected intersection $\mathcal E\cap\mathcal I_{C_0}$ of the linear design model. Circle: initial state; square: terminal state.}
  \label{fig:phase}
 \end{figure}
-The controller is applied to the nonlinear full model at $R\omega=1.2$ m/s, starting from a $4^\circ$ lean with all other perturbations zero. A longitudinal regulator maintains rolling motion; passive damping and actuator and travel limits are omitted. Nonlinear simulations demonstrate recovery to near-upright motion (Figure~\ref{fig:phase}).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\begin{thebibliography}{9}
-\bibitem[Vizi et al., 2026]{Vizi2026}
-Vizi, M. B., T\'ak\'acs, D., St\'ep\'an, G., \& Orosz, G. (2026).
-\textit{Modeling, planning and control of robotic unicycles} (Version 2).
-arXiv:2507.02700. https://doi.org/10.48550/arXiv.2507.02700
-\end{thebibliography}
+The controller is applied to the nonlinear full model at $R \omega=1.2$ m/s, starting from a $4^\circ$ lean with all other perturbations zero. A longitudinal regulator maintains rolling motion; passive damping and actuator and travel limits are omitted. Nonlinear simulations demonstrate recovery to near-upright motion (Figure~\ref{fig:phase}).
+
+\bibliographystyle{apalike}
+\bibliography{references.bib}
+
 \end{document}

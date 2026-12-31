@@ -1,0 +1,50 @@
+{
+  "state_order": [
+    "sigma_theta",
+    "sigma_r",
+    "sigma_psi",
+    "theta",
+    "r"
+  ],
+  "omega": 4.743083003952569,
+  "Delta": 0.48282519981000005,
+  "coefficients": {
+    "a": 0.9191525391894185,
+    "b": 28.331906257964707,
+    "c": -46.731197975745516,
+    "d": 0.523999161807544,
+    "kappa": 0.8358959145867787
+  },
+  "matrix_error": 7.105427357601002e-15,
+  "input_matrix_error": 1.1102230246251565e-16,
+  "alpha_printed": 0.026193799955236446,
+  "alpha_correct": 0.12423936737661556,
+  "beta_correct": 0.8592739130434784,
+  "correct_target": [
+    0.0,
+    0.0,
+    0.2767899303748665,
+    0.0,
+    0.03438820584599088
+  ],
+  "printed_alpha_target": [
+    0.0,
+    0.0,
+    0.2767899303748665,
+    0.0,
+    0.0072501800658630764
+  ],
+  "correct_target_balance_residual": 5.551115123125783e-17,
+  "printed_alpha_target_balance_residual": 1.2681924554020378,
+  "correct_tangent_residual": 2.129297852504401e-15,
+  "printed_alpha_tangent_residual": 18.165518826217415,
+  "new_gain_order": [
+    -87.56270469549301,
+    153.8329346662456,
+    -200.7911471472721,
+    -1424.0820336913762,
+    1485.1426434814944
+  ],
+  "gain_permutation_force_error": 5.684341886080802e-14,
+  "symbolic_equilibrium": "(-R*d*m_r*omega*sigma_psi - a*omega*sigma_psi - b*theta - d*g*m_r*theta)/c"
+}

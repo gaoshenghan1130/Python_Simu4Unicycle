@@ -1,12 +1,34 @@
 BMD 2027 — selected five-gain controller WITH feedforward
 
 Main source: abstract.tex
-Compiled manuscript: abstract.pdf
+Current layout preview: abstract.pdf (bibliography incomplete until references.bib is supplied)
 Overleaf package: BMD2027_Overleaf.zip
 Compiler: XeLaTeX; main file abstract.tex.
 The prototype/model wrapfigure, explicit model coefficients, pseudo-velocity
-terminology and compact result description are preserved. Author/email/DOI
-placeholders remain unchanged. This is an expanded working draft.
+terminology and compact result description are preserved. Title, authors,
+affiliations and bibliography declarations follow the user's current source.
+This is an expanded working draft.
+
+Bibliography status:
+  The current source cites cao2024autonomous, vizi2025steering and
+  vizi2027modeling through references.bib. That file is missing locally.
+  The preview therefore has unresolved citations and no bibliography.
+  Preserve/use the existing references.bib when uploading into Overleaf,
+  or add it to this folder before compiling locally. The ZIP does not
+  contain fabricated or substitute bibliography entries.
+
+New parameter table:
+  Table 1 includes all 14 model parameters plus nominal speed and wheel
+  angular speed, with descriptions and SI units. Values were checked
+  against both model_parameters.m and the selected simulation metadata.
+  Machine-readable values: data/model_parameters.json.
+
+Current-state feedforward:
+  Equation eq:ff explicitly uses theta(t) and sigma3(t), continuously
+  compensating gravity and turning coupling in the linearized sigma_r
+  equation. The actual controller already used current states; the
+  numerical results and selected five gains have not changed.
+
 
 SELECTED controller, physical gain convention:
   F = mr*(g*theta + R*omega*sigma3)
